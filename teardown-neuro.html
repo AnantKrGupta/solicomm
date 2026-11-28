@@ -1,0 +1,1111 @@
+<div id="solicomm-s1-broca">
+  <style>
+    #solicomm-s1-broca { display: flex; flex-direction: column; gap: 14px; }
+    #solicomm-s1-broca .st-sub { color: var(--muted-foreground); }
+    #solicomm-s1-broca .st-what { font-size: 12px; color: var(--muted-foreground); border-left: 2px solid var(--primary); padding-left: 10px; }
+    #solicomm-s1-broca .st-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    #solicomm-s1-broca .st-ctl-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    #solicomm-s1-broca .st-switches { display: flex; gap: 4px 14px; flex-wrap: wrap; }
+    #solicomm-s1-broca .st-switches .form-check { margin-bottom: 0; }
+    #solicomm-s1-broca .st-sliderrow { max-width: 560px; }
+    #solicomm-s1-broca .st-sliderrow .form-label { display: flex; justify-content: space-between; margin-bottom: 2px; }
+    #solicomm-s1-broca .st-stage { position: relative; }
+    #solicomm-s1-broca .st-stage .st-gl, #solicomm-s1-broca .st-stage .st-overlay { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #solicomm-s1-broca .st-stage .st-gl, #solicomm-s1-broca .st-stage .st-overlay, #solicomm-s1-broca .st-stage .st-pins { pointer-events: none; }
+    #solicomm-s1-broca .st-stage { touch-action: none; cursor: grab; height: min(62vw, 480px); min-height: 360px; }
+    #solicomm-s1-broca .st-stage:active { cursor: grabbing; }
+    #solicomm-s1-broca .st-pins { position: absolute; inset: 0; }
+    #solicomm-s1-broca .st-pin { position: absolute; width: 21px; height: 21px; border-radius: 50%; transform: translate(-50%, -50%); border: 1px solid var(--border); background: var(--card); color: var(--card-foreground); font-size: 11px; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0; pointer-events: auto; cursor: pointer; }
+    #solicomm-s1-broca .st-pin.is-sel { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    #solicomm-s1-broca .st-hint { position: absolute; right: 6px; bottom: 4px; color: var(--muted-foreground); pointer-events: none; }
+    #solicomm-s1-broca .st-fallback { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; color: var(--muted-foreground); text-align: center; padding: 20px; }
+    #solicomm-s1-broca .st-steps { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    #solicomm-s1-broca .st-stagebtn.is-on { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    #solicomm-s1-broca .st-cap { font-size: 12px; color: var(--muted-foreground); min-height: 16px; flex: 1 1 240px; }
+    #solicomm-s1-broca .st-anat { display: flex; gap: 18px; align-items: flex-start; flex-wrap: wrap; }
+    #solicomm-s1-broca .st-anat svg { width: 100%; max-width: 470px; flex: 1 1 300px; }
+    #solicomm-s1-broca .st-anat .st-anat-txt { flex: 1 1 240px; min-width: 240px; color: var(--muted-foreground); }
+    #solicomm-s1-broca .st-anat b { color: var(--foreground); font-weight: 500; }
+    #solicomm-s1-broca .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    #solicomm-s1-broca .st-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: transparent; color: var(--foreground); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 12px; cursor: pointer; }
+    #solicomm-s1-broca .st-chip .st-n { width: 18px; height: 18px; border-radius: 50%; background: var(--muted); color: var(--muted-foreground); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
+    #solicomm-s1-broca .st-chip.is-sel { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    #solicomm-s1-broca .st-chip.is-sel .st-n { background: var(--primary-foreground); color: var(--primary); }
+    #solicomm-s1-broca .st-detail { padding: 12px 14px; }
+    #solicomm-s1-broca .st-dhead { display: flex; align-items: flex-start; gap: 10px; }
+    #solicomm-s1-broca .st-dhead .st-dicon { color: var(--primary); display: inline-flex; }
+    #solicomm-s1-broca .st-dicon .st-ico { display: none; }
+    #solicomm-s1-broca .st-dicon .st-ico.on { display: inline-flex; }
+    #solicomm-s1-broca .st-dnum { margin-left: auto; color: var(--muted-foreground); font-size: 12px; white-space: nowrap; }
+    #solicomm-s1-broca .st-dpart { color: var(--muted-foreground); display: block; }
+    #solicomm-s1-broca .st-dhow { color: var(--muted-foreground); margin: 6px 0; }
+    #solicomm-s1-broca .st-dspecs { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+    #solicomm-s1-broca .st-dspecs li { color: var(--muted-foreground); font-size: 12px; }
+    #solicomm-s1-broca .st-dspecs li::before { content: "·"; margin-right: 6px; color: var(--primary); }
+    #solicomm-s1-broca .st-dmeta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; color: var(--muted-foreground); border-top: 1px solid var(--border); padding-top: 8px; }
+    #solicomm-s1-broca .st-dmeta b { color: var(--foreground); font-weight: 500; }
+    #solicomm-s1-broca .st-pipe { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px; align-items: start; }
+    #solicomm-s1-broca .st-arrow { color: var(--muted-foreground); display: flex; align-items: center; padding-top: 2px; }
+    #solicomm-s1-broca .st-stagecard { min-width: 0; }
+    #solicomm-s1-broca .st-stagehead { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+    #solicomm-s1-broca .st-stagehead b { font-weight: 500; }
+    #solicomm-s1-broca .st-stagehead svg { color: var(--primary); }
+    #solicomm-s1-broca .st-stagecard p { margin: 0 0 5px; color: var(--muted-foreground); font-size: 12px; }
+    #solicomm-s1-broca .st-kv { color: var(--foreground); font-size: 11px; }
+    @media (max-width: 760px) {
+      #solicomm-s1-broca .st-pipe { grid-template-columns: 1fr 1fr; }
+      #solicomm-s1-broca .st-arrow { display: none; }
+    }
+    #solicomm-s1-broca .st-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    #solicomm-s1-broca .st-foot { color: var(--muted-foreground); }
+  </style>
+
+  <div>
+    <h3>Solicomm S1·Neuro — Broca-gated &amp; fully offline</h3>
+    <div class="st-sub">Silent-speech glasses redesigned around Broca's area: a neuro-pod above the left ear, and every stage of AI decoding running on the glasses themselves. Drag to rotate · explode · click any part.</div>
+    <div class="st-what" style="margin-top:6px">vs S1: sensors → Broca pod above the left ear (dry EEG + fNIRS) · decoder moved on-glasses (microNPU + 32 GB local models, no phone or cloud) · BLE now output-only (keystrokes) · ≈46 g · 400 mAh · 10–12 hr</div>
+  </div>
+
+  <div class="viz-grid" aria-label="Key specifications">
+    <div class="card viz-stat"><div class="text-muted">Sensor site</div><div class="viz-stat-value">Broca's area</div><div class="text-small text-muted">left IFG · FT9/FC5 dry EEG + fNIRS</div></div>
+    <div class="card viz-stat"><div class="text-muted">Network calls</div><div class="viz-stat-value">0 — ever</div><div class="text-small text-muted">airplane-mode proof · zero cloud</div></div>
+    <div class="card viz-stat"><div class="text-muted">On-glasses decode</div><div class="viz-stat-value">&lt; 150 ms</div><div class="text-small text-muted">Ethos-U55 microNPU · 25 MB INT8</div></div>
+    <div class="card viz-stat"><div class="text-muted">Worn weight</div><div class="viz-stat-value">≈ 46 g</div><div class="text-small text-muted">400 mAh total · 10–12 hr</div></div>
+  </div>
+
+  <div class="st-controls">
+    <div class="st-ctl-group" role="group" aria-label="Camera presets">
+      <button class="btn btn-sm" type="button" data-view="iso">3/4 view</button>
+      <button class="btn btn-sm" type="button" data-view="front">Front</button>
+      <button class="btn btn-sm" type="button" data-view="left">Left (Broca side)</button>
+      <button class="btn btn-sm" type="button" data-view="right">Right (AI pod)</button>
+      <button class="btn btn-sm" type="button" data-view="top">Top</button>
+    </div>
+    <div class="st-switches">
+      <label class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="st-head" checked><span class="form-check-label">Worn on head</span></label>
+      <label class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="st-xray" checked><span class="form-check-label">X-ray shell</span></label>
+      <label class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="st-labels" checked><span class="form-check-label">Part labels</span></label>
+      <label class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="st-spin" checked><span class="form-check-label">Auto-spin</span></label>
+    </div>
+  </div>
+  <div class="st-sliderrow">
+    <span class="form-label"><span>Assembled ↔ exploded</span><b id="st-exval" class="tabular-nums">0%</b></span>
+    <input type="range" class="form-range" id="st-explode" min="0" max="100" value="0" aria-label="Explode amount">
+  </div>
+
+  <div class="st-steps" role="group" aria-label="Signal chain step-through">
+    <button class="btn btn-sm btn-primary" type="button" id="st-play">Play ▸</button>
+    <button class="btn btn-sm st-stagebtn" type="button" data-stage="0">01 Intent</button>
+    <button class="btn btn-sm st-stagebtn" type="button" data-stage="1">02 Sense</button>
+    <button class="btn btn-sm st-stagebtn" type="button" data-stage="2">03 Decode</button>
+    <button class="btn btn-sm st-stagebtn" type="button" data-stage="3">04 Output</button>
+    <span class="st-cap" id="st-cap" aria-live="polite"></span>
+  </div>
+
+  <div class="st-stage" id="st-stage">
+    <canvas id="st-gl" class="st-gl" aria-label="Interactive 3D view of Solicomm S1 Neuro glasses worn on a head, with sensors at Broca's area. Drag to rotate, scroll to zoom, click a part or its numbered pin for details."></canvas>
+    <canvas id="st-overlay" class="st-overlay"></canvas>
+    <div class="st-pins" id="st-pins"></div>
+    <div class="st-hint text-small">drag rotate · scroll zoom · click a part</div>
+    <div class="st-fallback text-small" id="st-fallback">3D engine (three.js) could not be loaded — an internet connection is needed once for the library.</div>
+  </div>
+
+  <div class="st-chips" id="st-chips" role="group" aria-label="Components"></div>
+
+  <div class="card st-detail" aria-live="polite">
+    <div class="st-dhead">
+      <span class="st-dicon" id="st-dicons" aria-hidden="true">
+        <span class="st-ico" data-part="radar"><i data-lucide="radar"></i></span>
+        <span class="st-ico" data-part="radome"><i data-lucide="shield"></i></span>
+        <span class="st-ico" data-part="eeg"><i data-lucide="activity"></i></span>
+        <span class="st-ico" data-part="fnirs"><i data-lucide="scan-line"></i></span>
+        <span class="st-ico" data-part="afe"><i data-lucide="circuit-board"></i></span>
+        <span class="st-ico" data-part="flex"><i data-lucide="cable"></i></span>
+        <span class="st-ico" data-part="soc"><i data-lucide="cpu"></i></span>
+        <span class="st-ico" data-part="mem"><i data-lucide="memory-stick"></i></span>
+        <span class="st-ico" data-part="radio"><i data-lucide="bluetooth"></i></span>
+        <span class="st-ico" data-part="power"><i data-lucide="battery-charging"></i></span>
+        <span class="st-ico" data-part="batl"><i data-lucide="battery-medium"></i></span>
+        <span class="st-ico" data-part="batr"><i data-lucide="battery-medium"></i></span>
+        <span class="st-ico" data-part="touch"><i data-lucide="hand"></i></span>
+        <span class="st-ico" data-part="frame"><i data-lucide="glasses"></i></span>
+        <span class="st-ico" data-part="lens"><i data-lucide="eye"></i></span>
+      </span>
+      <div>
+        <b id="st-dname">—</b>
+        <span class="st-dpart text-small" id="st-dpart">—</span>
+      </div>
+      <span class="st-dnum" id="st-dnum"></span>
+    </div>
+    <p id="st-dwhat"></p>
+    <p class="st-dhow" id="st-dhow"></p>
+    <ul class="st-dspecs" id="st-dspecs"></ul>
+    <div class="st-dmeta">
+      <span>unit cost <b id="st-dcost" class="tabular-nums">—</b></span>
+      <span>weight <b id="st-dweight" class="tabular-nums">—</b></span>
+      <span>location <b id="st-dwhere">—</b></span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <h3>How a thought becomes text — fully offline signal chain</h3>
+    <div class="st-pipe">
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">01</span><i data-lucide="brain" aria-hidden="true"></i><b>INTENT</b></div>
+        <p>The left-temple neuro-pod watches Broca's area (left inferior frontal gyrus): dry EEG contacts + near-infrared fNIRS pick up word-formulation onset roughly 300 ms before you mouth anything — and pre-wake the decoder.</p>
+        <div class="st-kv">10–20 sites FT9 · FC5 · 250 Hz EEG · fNIRS ΔHbO</div>
+      </div>
+      <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">02</span><i data-lucide="radar" aria-hidden="true"></i><b>SENSE</b></div>
+        <p>The bridge 60 GHz radar reads silent lip, jaw and tongue micro-motion through the radome. Two co-located IMUs (bridge + pod) strip walking, metro vibration and head turns.</p>
+        <div class="st-kv">100–200 Hz chirps · 3–12 cm cone · 200 Hz × 2 IMU</div>
+      </div>
+      <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">03</span><i data-lucide="cpu" aria-hidden="true"></i><b>DECODE — on glasses</b></div>
+        <p>The Ethos-U55 microNPU in the right pod runs the 25 MB INT8 Conformer-CTC plus your personal LoRA straight from 32 GB local storage — English, Hindi, Hinglish. No phone compute, no cloud, ever.</p>
+        <div class="st-kv">&lt; 150 ms on-glasses · 32 GB local · zero network</div>
+      </div>
+      <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">04</span><i data-lucide="keyboard" aria-hidden="true"></i><b>OUTPUT</b></div>
+        <p>Types into any paired device as a plain Bluetooth keyboard — the only radio traffic is keystrokes. Bone-conduction “Speak For Me” gives private voice-out at the left ear.</p>
+        <div class="st-kv">BLE HID output-only · airplane-mode proof · DPDP-safe</div>
+      </div>
+    </div>
+    <div class="st-sub text-small" style="margin-top:8px">Intent fires ~300 ms before articulation (heads-up, not latency) · speech → text &lt; 200 ms entirely on-glasses: radar ~40 ms · decode &lt; 150 ms · output ~10 ms</div>
+  </div>
+
+  <div>
+    <h3>Why the pod sits above the left ear — Broca’s anatomy</h3>
+    <div class="st-anat">
+      <svg viewBox="0 0 480 250" role="img" aria-label="Left hemisphere side view: Broca's area highlighted in the inferior frontal gyrus, Wernicke's area further back, cerebellum, brainstem and ear canal marked">
+        <style>
+          .san-brain{fill:var(--muted);opacity:.45;stroke:var(--muted-foreground);stroke-width:1.3}
+          .san-sul{stroke:var(--muted-foreground);stroke-width:1;fill:none;opacity:.7}
+          .san-cb{fill:var(--muted);opacity:.6;stroke:var(--muted-foreground);stroke-width:1.2}
+          .san-bs{fill:none;stroke:var(--muted-foreground);stroke-width:6;stroke-linecap:round;opacity:.55}
+          .san-broca{fill:var(--primary);opacity:.3;stroke:var(--primary);stroke-width:1.4;stroke-dasharray:4 3}
+          .san-wern{fill:none;stroke:var(--muted-foreground);stroke-width:1.2;stroke-dasharray:3 3;opacity:.8}
+          .san-lead{stroke:var(--muted-foreground);stroke-width:1;fill:none;opacity:.8}
+          .san-lab{font-size:11px;fill:var(--foreground);font-weight:500}
+          .san-sub{font-size:10px;fill:var(--muted-foreground)}
+          .san-ear{fill:var(--muted-foreground)}
+        </style>
+        <path class="san-brain" d="M 70 92 C 74 64, 102 46, 138 42 C 182 36, 242 42, 274 62 C 298 78, 306 102, 297 120 C 290 134, 275 139, 260 143 C 248 153, 228 159, 206 157 C 182 155, 164 148, 152 140 C 139 131, 129 119, 125 106 C 116 104, 103 105, 95 110 C 84 116, 74 106, 70 92 Z"/>
+        <path class="san-sul" d="M 168 44 C 160 62, 152 78, 149 94"/>
+        <path class="san-sul" d="M 152 112 C 172 118, 196 119, 216 114"/>
+        <ellipse class="san-broca" cx="136" cy="92" rx="17" ry="13"/>
+        <ellipse class="san-wern" cx="220" cy="126" rx="17" ry="12"/>
+        <path class="san-cb" d="M 252 140 C 268 136, 288 140, 294 152 C 298 162, 288 172, 272 172 C 258 172, 248 164, 248 154 C 248 147, 249 142, 252 140 Z"/>
+        <path class="san-sul" d="M 254 150 C 266 148, 280 150, 290 156"/>
+        <path class="san-bs" d="M 240 158 C 236 170, 231 180, 226 190"/>
+        <circle class="san-ear" cx="186" cy="164" r="4"/>
+        <path class="san-lead" d="M 152 88 C 210 70, 264 62, 324 66"/>
+        <text class="san-lab" x="330" y="70">Broca’s area</text>
+        <text class="san-sub" x="330" y="84">word retrieval · phonological encoding</text>
+        <text class="san-sub" x="330" y="97">activates ≈300 ms before articulation</text>
+        <path class="san-lead" d="M 238 126 L 324 130"/>
+        <text class="san-lab" x="330" y="134">Wernicke’s area</text>
+        <text class="san-sub" x="330" y="148">comprehension — not sensed (no gain)</text>
+        <path class="san-lead" d="M 186 168 C 178 184, 170 196, 156 204"/>
+        <text class="san-lab" x="152" y="208" text-anchor="end">ear canal</text>
+        <text class="san-sub" x="152" y="221" text-anchor="end">pod contacts sit just above → FT9 / FC5</text>
+      </svg>
+      <div class="st-anat-txt">
+        <p><b>Why above the left ear?</b> Broca’s area occupies the left inferior frontal gyrus — a few centimetres above the ear canal, slightly forward of it. It drives word retrieval and phonological encoding and activates roughly 300 ms before articulation, making it the earliest reliable “about to speak” signal the pod can rest on.</p>
+        <p>The pod’s three dry contacts rest exactly over it at 10–20 sites <b>FT9 / FC5</b> — gel-free, through the hair. Wernicke’s area (comprehension) sits further back: sensing it would add latency without adding intent, so the pod stays forward.</p>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <h3>Bill of materials — offline redesign (estimates)</h3>
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead>
+          <tr><th>Subsystem</th><th>Component / spec</th><th>What it does</th><th class="text-end">Proto ₹</th><th class="text-end">Pilot ₹</th><th class="text-end">Scale ₹</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Articulation radar</td><td>Infineon BGT60TR13C · 60 GHz FMCW 1Tx/3Rx AoP</td><td>Non-contact lip, jaw &amp; tongue phase tracking</td><td class="text-end tabular-nums">2,000</td><td class="text-end tabular-nums">1,200</td><td class="text-end tabular-nums">600</td></tr>
+          <tr><td>Broca neuro-pod</td><td>3× dry EEG comb (FT9/FC5) + ADS1299-class AFE + fNIRS optode pair</td><td>Word-intent detection at the left inferior frontal gyrus</td><td class="text-end tabular-nums">2,900</td><td class="text-end tabular-nums">1,700</td><td class="text-end tabular-nums">1,100</td></tr>
+          <tr><td>Motion sensors</td><td>2 × Bosch BMI270 · 6-axis IMU (bridge + pod)</td><td>Cancels walking, metro vibration &amp; head motion</td><td class="text-end tabular-nums">470</td><td class="text-end tabular-nums">240</td><td class="text-end tabular-nums">136</td></tr>
+          <tr><td>Offline AI SoC</td><td>Cortex-M55 + Ethos-U55 microNPU (Alif Ensemble E7-class)</td><td>On-glasses Conformer-CTC + LoRA decode, no cloud</td><td class="text-end tabular-nums">2,600</td><td class="text-end tabular-nums">1,700</td><td class="text-end tabular-nums">1,200</td></tr>
+          <tr><td>Memory &amp; storage</td><td>512 MB LPDDR + 32 GB UFS (all models &amp; lexicons local)</td><td>EN · HI · Hinglish packs, dictionaries, user LoRA</td><td class="text-end tabular-nums">800</td><td class="text-end tabular-nums">520</td><td class="text-end tabular-nums">420</td></tr>
+          <tr><td>Comms (output only)</td><td>Nordic nRF5340 · BLE 5.3 HID keystrokes</td><td>Types into any device; carries no raw data</td><td class="text-end tabular-nums">715</td><td class="text-end tabular-nums">435</td><td class="text-end tabular-nums">260</td></tr>
+          <tr><td>Power management</td><td>Nordic nPM1300 PMIC + USB-C magnetic pogo</td><td>Duty cycling, fuel gauge, fast charging</td><td class="text-end tabular-nums">295</td><td class="text-end tabular-nums">165</td><td class="text-end tabular-nums">88</td></tr>
+          <tr><td>Batteries</td><td>180 mAh (neuro pod) + 220 mAh (AI pod) = 400 mAh</td><td>NPU duty-cycled by the intent gate · 10–12 hr</td><td class="text-end tabular-nums">1,100</td><td class="text-end tabular-nums">620</td><td class="text-end tabular-nums">380</td></tr>
+          <tr><td>UX &amp; feedback</td><td>Capacitive slider + LRA haptic + bone-conduction pad</td><td>Wake, confirmation pulse, private “Speak For Me” voice</td><td class="text-end tabular-nums">795</td><td class="text-end tabular-nums">450</td><td class="text-end tabular-nums">245</td></tr>
+          <tr><td>Frame &amp; pods</td><td>TR90 front / titanium hinges / pod over-moulds / RF windows</td><td>Everyday Rx-ready eyewear housing both pods</td><td class="text-end tabular-nums">5,200</td><td class="text-end tabular-nums">2,600</td><td class="text-end tabular-nums">1,400</td></tr>
+          <tr><td>PCBs &amp; EMS</td><td>Rigid-flex 6-layer RF PCB + biosensing front end + calibration</td><td>Impedance-matched RF + EEG lead routing, end-of-line test</td><td class="text-end tabular-nums">12,800</td><td class="text-end tabular-nums">3,600</td><td class="text-end tabular-nums">1,550</td></tr>
+          <tr><td>Packaging</td><td>Charging pouch / magnetic dock + retail box</td><td>Daily carry protection &amp; top-up power</td><td class="text-end tabular-nums">1,700</td><td class="text-end tabular-nums">850</td><td class="text-end tabular-nums">410</td></tr>
+          <tr><td><b>Total (est., excl. NRE tooling)</b></td><td colspan="2">Offline NPU + neuro-pod add ~₹5,500 proto over the S1 BOM</td><td class="text-end tabular-nums"><b>30,375</b></td><td class="text-end tabular-nums"><b>14,080</b></td><td class="text-end tabular-nums"><b>7,789</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="st-sub text-small">Est. landed COGS: ~₹16,000 pilot (1k) → ~₹9,500 at 10k+ scale · suggested retail ₹24,999 · founder drop ₹19,999 — the offline-AI premium over the cloud-dependent S1</div>
+    <div class="st-badges" style="margin-top:10px">
+      <span class="viz-badge">BIS CRS · IS 13252 / 16046</span>
+      <span class="viz-badge">WPC ETA · 57–64 GHz + BLE</span>
+      <span class="viz-badge">SAR &lt; 1 mW avg</span>
+      <span class="viz-badge">EEG wellness-grade · non-diagnostic</span>
+      <span class="viz-badge">DPDP-safe · zero cloud biometrics</span>
+      <span class="viz-badge">Airplane-mode proof · 0 network calls</span>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ROOT_ID = 'solicomm-s1-broca';
+  var rootEl = document.getElementById(ROOT_ID);
+  if (!rootEl) return;
+  var stage = document.getElementById('st-stage');
+  var canvas = document.getElementById('st-gl');
+  var overlay = document.getElementById('st-overlay');
+  var octx = overlay.getContext('2d');
+  var pinLayer = document.getElementById('st-pins');
+  var fallback = document.getElementById('st-fallback');
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!window.THREE) { fallback.style.display = 'flex'; return; }
+
+  /* ---------------- theme-aware palette ---------------- */
+  var pal = {};
+  var colorProbe = document.createElement('canvas');
+  colorProbe.width = 1; colorProbe.height = 1;
+  var pctx = colorProbe.getContext('2d');
+  function toRGB(str) {
+    try {
+      pctx.fillStyle = '#000';
+      pctx.fillStyle = str;
+      pctx.fillRect(0, 0, 1, 1);
+      var d = pctx.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2]];
+    } catch (e) { return [128, 128, 128]; }
+  }
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function resolvePalette() {
+    var bg = toRGB(cssVar('--background') || '#fff');
+    var fg = toRGB(cssVar('--foreground') || '#111');
+    var blue = toRGB(cssVar('--blue') || '#36f');
+    var green = toRGB(cssVar('--green') || '#2a2');
+    var orange = toRGB(cssVar('--orange') || '#f80');
+    var purple = toRGB(cssVar('--purple') || '#84c');
+    var yellow = toRGB(cssVar('--yellow') || '#eb0');
+    var red = toRGB(cssVar('--red') || '#e44');
+    var mid = mix(bg, fg, 0.55);
+    pal = {
+      frame: mix(bg, fg, 0.6),
+      metal: mix(mid, [255, 255, 255], 0.35),
+      pcb: mix(green, mid, 0.18),
+      gold: mix(yellow, [255, 255, 255], 0.25),
+      chip: mix(bg, fg, 0.78),
+      chip2: mix(purple, mid, 0.25),
+      battery: mix(orange, mid, 0.15),
+      lens: mix(blue, mid, 0.25),
+      radome: mix(blue, mid, 0.1),
+      haptic: mix(red, mid, 0.2),
+      bc: mix(orange, [255, 255, 255], 0.15),
+      pad: mix(mid, [255, 255, 255], 0.5),
+      touch: mix(yellow, mid, 0.1),
+      beam: mix(blue, mid, 0.1),
+      skin: mix(bg, fg, 0.35),
+      accent: toRGB(cssVar('--primary') || '#36f'),
+      ink: mix(bg, fg, 0.62)
+    };
+  }
+  resolvePalette();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', resolvePalette);
+
+  /* ---------------- part data ---------------- */
+  var PARTS = [
+    { id: 'radar', n: 'Radar', name: 'Articulation radar', pn: 'Infineon BGT60TR13C', icon: 'radar',
+      what: 'Kept from the S1: the bridge radar that “sees” silent lip, jaw and tongue motion as sub-millimetre phase shifts — no mic, no camera.',
+      how: 'Fires duty-cycled FMCW chirps (100–200 Hz active, 10 Hz standby) through the radome. It now only runs full-power bursts after the Broca intent gate fires, so the NPU and radio wake only when you are actually about to speak.',
+      specs: ['57–64 GHz · 1 Tx / 3 Rx', 'Gated by the Broca intent signal', 'Cone: lips · cheeks · jaw · tongue base'],
+      cost: '₹2,000 → ₹600', weight: '≈0.9 g', where: 'nose bridge',
+      ex: [0, -4, 58], anchor: [0, -2, -6] },
+    { id: 'radome', n: 'Radome', name: 'RF-transparent radome window', pn: 'bridge housing moulding', icon: 'shield',
+      what: 'The radar’s only “window” — passes 57–64 GHz almost losslessly while sealing out dust and sweat.',
+      how: 'RF-transparent TR90 blend molded into the bridge. Unchanged from the S1 patent: the bridge AoP antenna geometry.',
+      specs: ['< 0.5 dB loss at 60 GHz', 'Sealed everyday-wear window', 'Patent: bridge AoP geometry'],
+      cost: 'in frame mould ₹5,200 → ₹1,400', weight: '≈0.3 g', where: 'lower bridge',
+      ex: [0, -26, 38], anchor: [0, -6.5, -7] },
+    { id: 'eeg', n: 'EEG comb', name: 'Broca dry-EEG comb', pn: '3 × dry contact comb (FT9 / FC5)', icon: 'activity',
+      what: 'The heart of the redesign: three spring-loaded dry contacts pressing through hair to the scalp above your left ear — directly over Broca’s area.',
+      how: 'Reads the left inferior frontal gyrus (10–20 sites FT9/FC5/F7) at 250 Hz. Word retrieval and phonological encoding light up here ~300 ms before you articulate — that pre-speech signature is the intent signal that wakes everything else. A soft silicone pad equalises pressure; no gel, ever.',
+      specs: ['Left IFG · sites FT9 · FC5 · F7', '250 Hz · gel-free dry contacts', 'Intent fires ~300 ms pre-articulation', 'Wellness-grade, non-diagnostic'],
+      cost: '₹900 → ₹380', weight: '≈0.8 g', where: 'left temple, skin side',
+      ex: [-46, -22, 26], anchor: [-66.5, -2, -106] },
+    { id: 'fnirs', n: 'fNIRS', name: 'fNIRS optode pair', pn: '2 × 850 nm NIR emitter/detector', icon: 'scan-line',
+      what: 'A near-infrared emitter–detector pair a few centimetres apart on the pod — a second, motion-robust view of Broca activation.',
+      how: 'Blood-oxygenation changes (ΔHbO) in the left IFG confirm that the EEG intent burst is real word-formulation, not jaw clench or eyeblink. The EEG+fNIRS fusion makes the gate virtually false-trigger-free.',
+      specs: ['850 nm NIR through-skull sensing', 'ΔHbO confirmation of intent', 'Fused with EEG + radar in one gate'],
+      cost: '₹800 → ₹420', weight: '≈0.6 g', where: 'left pod, skin side',
+      ex: [-56, 36, 8], anchor: [-66, 2, -106] },
+    { id: 'afe', n: 'Neuro AFE', name: 'Neuro AFE + second IMU', pn: 'ADS1299-class EEG front end + BMI270', icon: 'circuit-board',
+      what: 'Amplifies and digitises the μV-scale EEG and fNIRS signals in the pod itself, with a second IMU for artifact removal.',
+      how: 'A biosensing analog front end with ~1 μV noise floor sits millimetres from the contacts — no long unshielded leads. The pod IMU feeds a two-point motion model (bridge + pod) so chewing, walking and head turns are subtracted from both EEG and radar.',
+      specs: ['ADS1299-class · < 1 μV noise', '512 Hz oversampled biosensing', '2nd IMU for two-point artifact removal'],
+      cost: '₹1,635 → ₹770', weight: '≈1.1 g', where: 'left temple, front section',
+      ex: [-34, 40, 40], anchor: [-70, 3, -88] },
+    { id: 'flex', n: 'Flex PCB', name: 'Rigid-flex RF PCB network', pn: '6-layer rigid-flex', icon: 'cable',
+      what: 'The wiring backbone: 60 GHz, biosensing and power routed between the bridge and both pods.',
+      how: 'Impedance-matched tails run through the rim channel; EEG leads are shielded and driven guard-active so they pick up no hum. End-of-line RF + EEG calibration at the Indian EMS partner.',
+      specs: ['6-layer rigid-flex', 'Guard-driven shielded EEG leads', 'End-of-line RF + EEG calibration'],
+      cost: '₹12,800 → ₹1,550 (with EMS)', weight: '≈1.8 g (all boards)', where: 'bridge → both pods',
+      ex: [0, 42, 20], anchor: [0, 6, -5] },
+    { id: 'soc', n: 'AI SoC', name: 'Offline AI SoC', pn: 'Cortex-M55 + Ethos-U55 microNPU', icon: 'cpu',
+      what: 'The reason nothing leaves the glasses: an on-device neural processor that runs the full speech decoder locally.',
+      how: 'The Ethos-U55 microNPU executes the 25 MB INT8 Conformer-CTC plus your 2 MB personal LoRA adapter — entirely in the right pod. The intent gate keeps it in sleep unless Broca says a word is coming, which is how a 400 mAh budget still covers a decode that used to need your phone.',
+      specs: ['Ethos-U55 microNPU · INT8', '25 MB decoder + 2 MB LoRA, local', 'Sleeps until Broca intent fires', 'Cortex-M55 orchestrates radar + EEG'],
+      cost: '₹2,600 → ₹1,200', weight: '≈1.4 g', where: 'right temple (AI pod), front',
+      ex: [36, 46, 30], anchor: [70, 6, -70] },
+    { id: 'mem', n: 'Memory', name: 'Local memory & storage', pn: '512 MB LPDDR + 32 GB UFS', icon: 'memory-stick',
+      what: 'All models, language packs, dictionaries and your personalization live here — the glasses are a complete, self-contained AI device.',
+      how: '32 GB holds every decoder (English, Hindi, Hinglish, regional), domain lexicons and OTA-updated models. Updates sideload over the charging cable or the output-only BLE link — the device never needs a server to think.',
+      specs: ['512 MB LPDDR working memory', '32 GB UFS model library', 'All languages + LoRA stored locally', 'Updates via USB-C, not the cloud'],
+      cost: '₹800 → ₹420', weight: '≈1.2 g', where: 'right temple, mid',
+      ex: [58, 34, -16], anchor: [70, 3.5, -83] },
+    { id: 'radio', n: 'Radio+BC', name: 'Output radio + bone-conduction voice', pn: 'Nordic nRF5340 + BC transducer', icon: 'bluetooth',
+      what: 'The only radio in the system — and it now carries keystrokes outward, never sensor data inward.',
+      how: 'BLE 5.3 presents itself as a plain HID keyboard to any device. Nothing about your face, EEG or decode results is transmitted; if the receiver disappears mid-sentence, decoding just keeps buffering locally. The bone-conduction pad behind the left ear drives “Speak For Me” for speech-impaired users.',
+      specs: ['BLE 5.3 HID · output-only link', 'Raw RF + EEG never transmitted', 'Bone-conduction “Speak For Me”', 'Works with the receiver offline'],
+      cost: '₹930 → ₹330', weight: '≈1.1 g', where: 'right temple rear + left ear tip',
+      ex: [44, -30, -40], anchor: [70, 2, -96] },
+    { id: 'power', n: 'Power', name: 'Power management + charging', pn: 'Nordic nPM1300 + magnetic pogo', icon: 'battery-charging',
+      what: 'Duty-cycles the NPU, radios and biosensing rails, and manages charging for the 400 mAh pair.',
+      how: 'The intent gate does the heavy lifting: EEG sampling runs at low power 24/7, while the radar, NPU and radio only burst after Broca fires — turning a decode workload that normally needs a phone into a 10–12 hr wearable.',
+      specs: ['Buck/boost · per-rail duty cycling', 'LiPo fuel gauge × 2 cells', 'USB-C magnetic pogo input'],
+      cost: '₹295 → ₹88', weight: '≈0.3 g', where: 'right temple, front',
+      ex: [18, -44, -10], anchor: [70, 7, -60] },
+    { id: 'batl', n: 'Cell · L', name: 'Neuro-pod cell', pn: '180 mAh curved LiPo', icon: 'battery-medium',
+      what: 'The left pod’s cell — dedicated to biosensing, which sips power around the clock.',
+      how: 'The always-on EEG/fNIRS front end draws from this cell so intent detection never stops, even when the AI pod is fully asleep. Balanced against the right pod’s larger cell.',
+      specs: ['180 mAh curved LiPo', 'Powers 24/7 biosensing', 'Balanced against AI pod'],
+      cost: '₹1,100 → ₹380 (pair)', weight: '≈5 g', where: 'left temple, rear',
+      ex: [-34, -34, -44], anchor: [-70, -1.5, -108] },
+    { id: 'batr', n: 'Cell · R', name: 'AI-pod cell', pn: '220 mAh curved LiPo', icon: 'battery-medium',
+      what: 'The bigger right-pod cell — feeds the NPU, radar and radio burst-by-burst.',
+      how: '400 mAh total. Because the microNPU only runs during real silent speech (a few % of wear time), 10–12 hr of mixed use fits without cloud offloading.',
+      specs: ['220 mAh curved LiPo', 'Burst-feeds NPU + radar', '400 mAh system total'],
+      cost: '₹1,100 → ₹380 (pair)', weight: '≈6 g', where: 'right temple, rear',
+      ex: [30, -16, -36], anchor: [70, 0.2, -112] },
+    { id: 'touch', n: 'Touch', name: 'Touch slider + LRA haptic', pn: 'self-capacitance strip + LRA coin', icon: 'hand',
+      what: 'Tap-to-talk backup (if you mute the intent gate) plus silent confirmation pulses.',
+      how: 'A tap wakes the pipeline manually; slides adjust lexicon or volume. The LRA in the AI pod pulses on wake, decode and errors — and the BC pad handles the voice side.',
+      specs: ['Tap = wake · slide = control', 'LRA confirmation pulses', 'Manual override of the intent gate'],
+      cost: '₹795 → ₹245', weight: '≈0.9 g', where: 'right temple, outer face',
+      ex: [46, 12, -16], anchor: [73, 6, -32] },
+    { id: 'frame', n: 'Frame', name: 'TR90 frame + hidden pods', pn: 'TR90 / titanium hinges', icon: 'glasses',
+      what: 'Ordinary-looking prescription eyewear whose temples are now two functional pods: Broca sensing on the left, offline AI on the right.',
+      how: 'The left temple carries the neuro-pod against your scalp; the right temple carries the offline AI pod. Titanium hinges, RF windows in the bridge, and hidden channels for the flex PCB — everything still looks like everyday glasses.',
+      specs: ['TR90 nylon + titanium hinges', 'Left neuro-pod · right AI pod', 'Rx-ready mounts & nose pads'],
+      cost: '₹5,200 → ₹1,400', weight: '≈19 g (with pods)', where: 'the whole shell',
+      ex: [0, 0, 0], anchor: [-46, 24, 0] },
+    { id: 'lens', n: 'Lens', name: 'Prescription lens', pn: 'standard Rx optics', icon: 'eye',
+      what: 'Ordinary prescription optics — no display, no waveguide; output stays on your devices or the bone-conduction pad.',
+      how: 'Any optical lab cuts Rx lenses (₹2,499–4,999 attach). Zero display optics keeps the weight budget free for the offline AI pod.',
+      specs: ['Any optical lab can cut Rx', '₹2,499–4,999 retail attach', 'Zero display optics by design'],
+      cost: '₹2,499–4,999 (attach)', weight: '≈7.5 g / pair', where: 'rim openings',
+      ex: [0, 0, 64], anchor: [-46, 0, 2] }
+  ];
+  var byId = {};
+  PARTS.forEach(function (p, i) { p.idx = i + 1; byId[p.id] = p; });
+
+  /* ---------------- geometry builders (faces of polygons) ---------------- */
+  function F(p, v, key, alpha) { p.faces.push({ v: v.map(function (q) { return q.slice(); }), key: key, alpha: alpha == null ? 1 : alpha }); }
+  function box(p, cx, cy, cz, sx, sy, sz, key, alpha) {
+    var x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, z0 = cz - sz / 2, z1 = cz + sz / 2;
+    var v = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+    var q = [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+    for (var i = 0; i < q.length; i++) F(p, q[i].map(function (k) { return v[k]; }), key, alpha);
+  }
+  function rrectPts(cx, cy, w, h, r, per) {
+    var pts = [], x1 = cx + w / 2, y1 = cy + h / 2, x0 = cx - w / 2, y0 = cy - h / 2;
+    var corners = [[x1 - r, y1 - r, 0, Math.PI / 2], [x0 + r, y1 - r, Math.PI / 2, Math.PI], [x0 + r, y0 + r, Math.PI, Math.PI * 1.5], [x1 - r, y0 + r, Math.PI * 1.5, Math.PI * 2]];
+    for (var c = 0; c < 4; c++) {
+      var co = corners[c];
+      for (var i = 0; i <= per; i++) {
+        var a = co[2] + (co[3] - co[2]) * i / per;
+        pts.push([co[0] + r * Math.cos(a), co[1] + r * Math.sin(a)]);
+      }
+    }
+    return pts;
+  }
+  function ringRim(p, cx, cy, w, h, r, t, zT) {
+    var O = rrectPts(cx, cy, w, h, r, 6), I = rrectPts(cx, cy, w - 2 * t, h - 2 * t, Math.max(1.5, r - t), 6);
+    var n = O.length;
+    for (var i = 0; i < n; i++) {
+      var j = (i + 1) % n;
+      var o0 = [O[i][0], O[i][1], zT], o1 = [O[j][0], O[j][1], zT], o0b = [O[i][0], O[i][1], -zT], o1b = [O[j][0], O[j][1], -zT];
+      var i0 = [I[i][0], I[i][1], zT], i1 = [I[j][0], I[j][1], zT], i0b = [I[i][0], I[i][1], -zT], i1b = [I[j][0], I[j][1], -zT];
+      F(p, [o0, o1, i1, i0], 'frame');
+      F(p, [o0b, i0b, i1b, o1b], 'frame');
+      F(p, [o0, o1, o1b, o0b], 'frame');
+      F(p, [i0, i1, i1b, i0b], 'frame');
+    }
+  }
+  function lensPlate(p, cx, cy) {
+    var pts = rrectPts(cx, cy, 46, 36, 7, 6), n = pts.length, zT = 0.6;
+    var front = [], back = [];
+    for (var i = 0; i < n; i++) { front.push([pts[i][0], pts[i][1], zT]); back.push([pts[i][0], pts[i][1], -zT]); }
+    F(p, front, 'lens', 0.16);
+    F(p, back.slice().reverse(), 'lens', 0.16);
+    for (var k = 0; k < n; k++) {
+      var j = (k + 1) % n;
+      F(p, [front[k], front[j], back[j], back[k]], 'lens', 0.22);
+    }
+  }
+  function templeArm(p, s) {
+    var P0 = [s * 70, 7, -2], P1 = [s * 71, 6, -112], P2 = [s * 60, -10, -138];
+    var N = 12, rings = [];
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, a = 1 - t;
+      var c = [
+        a * a * P0[0] + 2 * a * t * P1[0] + t * t * P2[0],
+        a * a * P0[1] + 2 * a * t * P1[1] + t * t * P2[1],
+        a * a * P0[2] + 2 * a * t * P1[2] + t * t * P2[2]
+      ];
+      var d = [
+        2 * a * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]),
+        2 * a * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]),
+        2 * a * (P1[2] - P0[2]) + 2 * t * (P2[2] - P1[2])
+      ];
+      var dl = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]) || 1;
+      d = [d[0] / dl, d[1] / dl, d[2] / dl];
+      rings.push({ c: c, d: d, w: 3 - 1.1 * t, h: 7 - 2.2 * t });
+    }
+    function corner2(R, sw, vh) {
+      var dx = -R.d[2], dz = R.d[0];
+      var dl = Math.sqrt(dx * dx + dz * dz) || 1;
+      return [R.c[0] + (dx / dl) * sw * R.w, R.c[1] + vh * R.h, R.c[2] + (dz / dl) * sw * R.w];
+    }
+    function ringCorners(R) {
+      return [corner2(R, -1, -1), corner2(R, 1, -1), corner2(R, 1, 1), corner2(R, -1, 1)];
+    }
+    for (var k = 0; k < N; k++) {
+      var A = ringCorners(rings[k]), B = ringCorners(rings[k + 1]);
+      for (var e = 0; e < 4; e++) {
+        var e2 = (e + 1) % 4;
+        F(p, [A[e], A[e2], B[e2], B[e]], 'frame');
+      }
+    }
+    var C0 = ringCorners(rings[0]), CN = ringCorners(rings[N]);
+    F(p, [C0[0], C0[1], C0[2], C0[3]], 'frame');
+    F(p, [CN[3], CN[2], CN[1], CN[0]], 'frame');
+  }
+  function hingeCyl(p, s) {
+    var cx = s * 69.5, cz = -3, r = 2.3, y0 = 1.5, y1 = 11.5, n = 10;
+    var ring = [];
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2;
+      ring.push([cx + r * Math.cos(a), 0, cz + r * Math.sin(a)]);
+    }
+    for (var k = 0; k < n; k++) {
+      var j = (k + 1) % n;
+      F(p, [[ring[k][0], y0, ring[k][2]], [ring[j][0], y0, ring[j][2]], [ring[j][0], y1, ring[j][2]], [ring[k][0], y1, ring[k][2]]], 'metal');
+    }
+    var bot = [], top = [];
+    for (var m = 0; m < n; m++) { bot.push([ring[m][0], y0, ring[m][2]]); top.push([ring[m][0], y1, ring[m][2]]); }
+    F(p, bot, 'metal'); F(p, top.slice().reverse(), 'metal');
+  }
+  function buildGeometry() {
+    PARTS.forEach(function (p) { p.faces = []; });
+    var fr = byId.frame;
+    ringRim(fr, -46, 0, 56, 46, 12, 5, 2.75);
+    ringRim(fr, 46, 0, 56, 46, 12, 5, 2.75);
+    box(fr, 0, 13, 0, 48, 13, 6, 'frame');
+    box(fr, 0, 1, -3, 15, 13, 10, 'frame');
+    templeArm(fr, 1); templeArm(fr, -1);
+    hingeCyl(fr, 1); hingeCyl(fr, -1);
+    box(fr, 8, -10, -4, 2.4, 5.5, 2.6, 'pad', 0.8);
+    box(fr, -8, -10, -4, 2.4, 5.5, 2.6, 'pad', 0.8);
+    // pod over-moulds: left neuro-pod, right AI pod
+
+    var rd = byId.radar;
+    box(rd, 0, 1, -3, 7.5, 0.8, 6.5, 'pcb');
+    box(rd, -2, 0.5, -4.8, 2, 0.12, 2, 'gold');
+    box(rd, 2, 0.5, -4.8, 2, 0.12, 2, 'gold');
+    box(rd, -2, 0.5, -1.2, 2, 0.12, 2, 'gold');
+    box(rd, 2, 0.5, -1.2, 2, 0.12, 2, 'gold');
+    box(byId.radome, 0, -5.9, -3.5, 11, 1.2, 8, 'radome', 0.6);
+
+    var eg = byId.eeg;
+    box(eg, -66.9, -2, -106, 1.5, 11, 26, 'pad', 0.85);
+    box(eg, -67.5, 1.7, -98, 1.3, 2.2, 2.2, 'gold');
+    box(eg, -67.5, -0.9, -106, 1.3, 2.2, 2.2, 'gold');
+    box(eg, -67.5, -2.9, -114, 1.3, 2.2, 2.2, 'gold');
+
+    var fn = byId.fnirs;
+    box(fn, -66, 2, -97, 1.5, 1.8, 3, 'haptic');
+    box(fn, -66, 2, -115, 1.5, 1.8, 3, 'haptic');
+
+    var af = byId.afe;
+    box(af, -69.9, 2.5, -88, 2.8, 6, 14, 'pcb');
+    box(af, -69.9, 6.1, -88, 2, 1.2, 3.5, 'chip');
+    box(af, -69.9, 6.4, -79, 2.2, 1.6, 1, 'chip');
+
+    var fl = byId.flex;
+    box(fl, 0, 4.5, -4.6, 16, 8, 0.5, 'pcb');
+    [1, -1].forEach(function (s) {
+      box(fl, s * 29.5, 20, 0, 12, 1.4, 4, 'pcb');
+      box(fl, s * 41.5, 20, 0, 12, 1.4, 4, 'pcb');
+      box(fl, s * 53.5, 20, 0, 12, 1.4, 4, 'pcb');
+      box(fl, s * 64, 18, -1.5, 10, 1.4, 4, 'pcb');
+      box(fl, s * 69, 11, -5, 3, 9, 3, 'pcb');
+    });
+
+    var sc = byId.soc;
+    box(sc, 69.9, 4.6, -70, 2.8, 6, 15, 'pcb');
+    box(sc, 69.9, 8.6, -69, 3.4, 2, 5.5, 'chip');
+    box(sc, 69.9, 8.4, -74, 2.2, 1.2, 2.6, 'chip2');
+
+    var mm = byId.mem;
+    box(mm, 69.9, 3.8, -80, 2.6, 2, 5, 'chip2');
+    box(mm, 69.9, 2.0, -86.5, 2.4, 1.2, 4.2, 'gold');
+
+    var ra = byId.radio;
+    box(ra, 69.9, 0.9, -96, 2.8, 6, 10, 'pcb');
+    box(ra, 69.9, 4.8, -96, 2.6, 1.8, 4.6, 'chip');
+    box(ra, 69.9, 0.6, -101, 0.8, 0.4, 1.4, 'gold');
+    box(ra, 69.9, 0.6, -103, 0.8, 0.4, 1.4, 'gold');
+    box(ra, 69.9, 0.6, -105, 0.8, 0.4, 1.4, 'gold');
+    box(ra, -58, -7, -134, 7, 5, 11, 'bc', 0.9);
+
+    var pw = byId.power;
+    box(pw, 69.9, 5.8, -60, 2.6, 5, 8, 'pcb');
+    box(pw, 69.9, 9.0, -60, 2.2, 1.4, 4.4, 'chip2');
+
+    box(byId.batl, -70, -1.5, -108, 4.4, 7.5, 26, 'battery');
+    box(byId.batl, -70, 2.2, -93.5, 3.4, 1, 2.6, 'gold');
+    box(byId.batr, 70, 0.2, -112, 4.4, 7.5, 22, 'battery');
+
+    box(byId.touch, 72.9, 6.1, -32, 0.6, 4.5, 20, 'touch', 0.95);
+    box(byId.touch, 69.9, 2.5, -62, 3.2, 3.2, 3.8, 'haptic');
+    box(byId.touch, 60, -10, -141, 4.5, 3, 2.6, 'metal');
+
+    lensPlate(byId.lens, -46, 0);
+    lensPlate(byId.lens, 46, 0);
+  }
+  buildGeometry();
+
+  // beam cone faces (drawn as a three.js mesh, attached to radar)
+  (function buildBeam() {
+    var apex = [0, -6, -3.5], dir = [0, -0.951, -0.31], L = 40, rx = 14, rz = 10;
+    var u = [1, 0, 0];
+    var v = [u[1] * dir[2] - u[2] * dir[1], u[2] * dir[0] - u[0] * dir[2], u[0] * dir[1] - u[1] * dir[0]];
+    var vl = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1;
+    v = [v[0] / vl, v[1] / vl, v[2] / vl];
+    var baseC = [apex[0] + dir[0] * L, apex[1] + dir[1] * L, apex[2] + dir[2] * L];
+    var faces = [], SEG = 12, ring = [];
+    for (var si = 0; si < SEG; si++) {
+      var th = si / SEG * Math.PI * 2, cs = Math.cos(th), sn = Math.sin(th);
+      ring.push([baseC[0] + u[0] * rx * cs + v[0] * rz * sn, baseC[1] + u[1] * rx * cs + v[1] * rz * sn, baseC[2] + u[2] * rx * cs + v[2] * rz * sn]);
+    }
+    for (var bi = 0; bi < SEG; bi++) {
+      var bj = (bi + 1) % SEG;
+      faces.push({ v: [apex.slice(), ring[bi], ring[bj]], alpha: 0.055 });
+    }
+    faces.push({ v: ring.slice(), alpha: 0.1 });
+    byId.radar.beamFaces = faces;
+  })();
+
+  /* ---------------- three.js scene ---------------- */
+  var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+  renderer.setClearColor(0x000000, 0);
+  var scene = new THREE.Scene();
+  var camera = new THREE.PerspectiveCamera(32, 1, 5, 3000);
+  var TARGET = new THREE.Vector3(0, 0, -40);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x888899, 0.85));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.85);
+  dl.position.set(120, 260, 180);
+  scene.add(dl);
+  var dl2 = new THREE.DirectionalLight(0xffffff, 0.3);
+  dl2.position.set(-160, -60, -140);
+  scene.add(dl2);
+
+  var allMats = []; // {m, key, baseOp}
+  function facesToMeshes(part) {
+    var byKey = {};
+    part.faces.forEach(function (f) {
+      var k = f.key + '|' + f.alpha;
+      (byKey[k] = byKey[k] || []).push(f);
+    });
+    Object.keys(byKey).forEach(function (k) {
+      var faces = byKey[k];
+      var first = faces[0];
+      var pos = [];
+      faces.forEach(function (f) {
+        for (var i = 1; i < f.v.length - 1; i++) {
+          pos.push(f.v[0][0], f.v[0][1], f.v[0][2], f.v[i][0], f.v[i][1], f.v[i][2], f.v[i + 1][0], f.v[i + 1][1], f.v[i + 1][2]);
+        }
+      });
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      g.computeVertexNormals();
+      var alpha = first.alpha;
+      var m = new THREE.MeshStandardMaterial({
+        color: 0x808080, roughness: 0.55, metalness: (first.key === 'metal' || first.key === 'gold') ? 0.65 : 0.08,
+        transparent: alpha < 1, opacity: alpha, side: THREE.DoubleSide
+      });
+      allMats.push({ m: m, key: first.key, baseOp: alpha });
+      var mesh = new THREE.Mesh(g, m);
+      part.group.add(mesh);
+    });
+  }
+  PARTS.forEach(function (p) {
+    p.group = new THREE.Group();
+    p.group.visible = true;
+    scene.add(p.group);
+    facesToMeshes(p);
+    if (p.id === 'radar') {
+      var pos = [];
+      p.beamFaces.forEach(function (f) {
+        for (var i = 1; i < f.v.length - 1; i++) {
+          pos.push(f.v[0][0], f.v[0][1], f.v[0][2], f.v[i][0], f.v[i][1], f.v[i][2], f.v[i + 1][0], f.v[i + 1][1], f.v[i + 1][2]);
+        }
+      });
+      var g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      p.beamMat = new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false });
+      var beam = new THREE.Mesh(g, p.beamMat);
+      beam.renderOrder = 5;
+      p.group.add(beam);
+    }
+  });
+
+  // ghost head + Broca marker + sensing path
+  var headGroup = new THREE.Group();
+  var headMat = new THREE.MeshStandardMaterial({ color: 0x9aa4b2, roughness: 0.9, metalness: 0, transparent: true, opacity: 0.1, depthWrite: false, side: THREE.DoubleSide });
+  function addHeadMesh(geo, px, py, pz, sx, sy, sz) {
+    var mesh = new THREE.Mesh(geo, headMat);
+    mesh.position.set(px, py, pz);
+    mesh.scale.set(sx, sy, sz);
+    mesh.renderOrder = -1;
+    headGroup.add(mesh);
+  }
+  addHeadMesh(new THREE.SphereGeometry(80, 28, 20), 0, 12, -88, 0.9, 1.02, 0.95);
+  addHeadMesh(new THREE.SphereGeometry(42, 20, 14), 0, -52, -62, 0.72, 0.85, 0.78);
+  var neck = new THREE.Mesh(new THREE.CylinderGeometry(34, 40, 55, 16), headMat);
+  neck.position.set(0, -112, -95);
+  neck.renderOrder = -1;
+  headGroup.add(neck);
+  scene.add(headGroup);
+  var BROCA = new THREE.Vector3(-38, 38, -40);
+  var brocaMat = new THREE.MeshStandardMaterial({ color: 0xf97316, emissive: 0xf97316, emissiveIntensity: 0.9, roughness: 0.4 });
+  var brocaMesh = new THREE.Mesh(new THREE.SphereGeometry(4.2, 14, 10), brocaMat);
+  brocaMesh.position.copy(BROCA);
+  brocaMesh.renderOrder = 20;
+  brocaMesh.material.depthTest = false;
+  scene.add(brocaMesh);
+  var podAim = new THREE.Vector3(-66, 6, -108);
+  var lineGeo = new THREE.BufferGeometry().setFromPoints([podAim, BROCA]);
+  var lineMat = new THREE.LineDashedMaterial({ color: 0xf97316, dashSize: 4, gapSize: 3, transparent: true, opacity: 0.65, depthTest: false });
+  var sightLine = new THREE.Line(lineGeo, lineMat);
+  sightLine.computeLineDistances();
+  sightLine.renderOrder = 20;
+  scene.add(sightLine);
+
+  /* ---------------- camera / state ---------------- */
+  var W = 600, H = 400;
+  var cam = { yaw: -0.5, pitch: 0.2, dist: 385 };
+  var tgt = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist };
+  var curT = 0, tgtT = 0;
+  var selId = 'eeg';
+  var xrayOn = true, labelsOn = true, spinOn = !RM, headOn = true;
+  var dragging = false, moved = false, lastX = 0, lastY = 0, pts = {}, pinchD = 0, pending = false;
+  var VIEWS = { iso: { yaw: -0.5, pitch: 0.2, dist: 385 }, front: { yaw: 0, pitch: 0.02, dist: 360 }, left: { yaw: -1.3, pitch: 0.12, dist: 365 }, right: { yaw: 1.3, pitch: 0.12, dist: 365 }, top: { yaw: 0, pitch: 1.3, dist: 410 } };
+  var clock0 = performance.now();
+
+  function refreshMaterialColors() {
+    allMats.forEach(function (e) { e.m.color.setRGB(pal[e.key][0] / 255, pal[e.key][1] / 255, pal[e.key][2] / 255); });
+    brocaMat.color.setRGB(pal.bc[0] / 255, pal.bc[1] / 255, pal.bc[2] / 255);
+    brocaMat.emissive.setRGB(pal.bc[0] / 255, pal.bc[1] / 255, pal.bc[2] / 255);
+    lineMat.color.setRGB(pal.bc[0] / 255, pal.bc[1] / 255, pal.bc[2] / 255);
+    headMat.color.setRGB(pal.skin[0] / 255, pal.skin[1] / 255, pal.skin[2] / 255);
+  }
+  refreshMaterialColors();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refreshMaterialColors);
+
+  function resize() {
+    var r = stage.getBoundingClientRect();
+    if (r.width < 10) return;
+    W = Math.round(r.width); H = Math.round(r.height);
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    renderer.setSize(W, H, false);
+    camera.aspect = W / H;
+    camera.updateProjectionMatrix();
+    overlay.width = Math.round(W * (Math.min(2, window.devicePixelRatio || 1)));
+    overlay.height = Math.round(H * (Math.min(2, window.devicePixelRatio || 1)));
+    octx.setTransform(Math.min(2, window.devicePixelRatio || 1), 0, 0, Math.min(2, window.devicePixelRatio || 1), 0, 0);
+  }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(stage);
+  window.addEventListener('resize', resize);
+  resize();
+
+  var vTmp = new THREE.Vector3();
+  function projectToScreen(x, y, z) {
+    vTmp.set(x, y, z).project(camera);
+    if (vTmp.z > 1) return null;
+    return [(vTmp.x * 0.5 + 0.5) * W, (-vTmp.y * 0.5 + 0.5) * H];
+  }
+
+  var inkColor = '#888', accentColor = '#36f';
+  function refreshOverlayColors() {
+    inkColor = 'rgba(' + Math.round(pal.ink[0]) + ',' + Math.round(pal.ink[1]) + ',' + Math.round(pal.ink[2]) + ',0.55)';
+    accentColor = 'rgb(' + Math.round(pal.accent[0]) + ',' + Math.round(pal.accent[1]) + ',' + Math.round(pal.accent[2]) + ')';
+  }
+  refreshOverlayColors();
+
+  function drawOverlay() {
+    octx.clearRect(0, 0, W, H);
+    var order = PARTS.slice().sort(function (a, b) { return (a.id === selId ? -1 : b.id === selId ? 1 : 0); });
+    var placed = [];
+    for (var i = 0; i < order.length; i++) {
+      var p = order[i];
+      if (!p.group.visible) continue;
+      var q = projectToScreen(p.anchor[0] + p.ex[0] * curT, p.anchor[1] + p.ex[1] * curT, p.anchor[2] + p.ex[2] * curT);
+      var b = pinBtns[p.id];
+      if (!q) { b.style.display = 'none'; continue; }
+      octx.globalAlpha = 0.8;
+      octx.fillStyle = p.id === selId ? accentColor : inkColor;
+      octx.beginPath(); octx.arc(q[0], q[1], p.id === selId ? 3.2 : 2.2, 0, Math.PI * 2); octx.fill();
+      octx.globalAlpha = 1;
+      if (!labelsOn || q[0] < 14 || q[0] > W - 14 || q[1] < 14 || q[1] > H - 14) {
+        b.style.display = 'none';
+        continue;
+      }
+      var dx = q[0] - W / 2, dy = q[1] - H / 2, dl2 = Math.sqrt(dx * dx + dy * dy) || 1;
+      var px = q[0] + dx / dl2 * 16, py = q[1] + dy / dl2 * 16;
+      var collide = false;
+      for (var c = 0; c < placed.length; c++) {
+        if (Math.abs(placed[c][0] - px) < 23 && Math.abs(placed[c][1] - py) < 23) { collide = true; break; }
+      }
+      if (collide) { b.style.display = 'none'; continue; }
+      placed.push([px, py]);
+      b.style.display = 'flex';
+      b.style.left = px + 'px';
+      b.style.top = py + 'px';
+      if (p.id === selId) b.classList.add('is-sel'); else b.classList.remove('is-sel');
+      octx.globalAlpha = 0.8;
+      octx.strokeStyle = inkColor;
+      octx.lineWidth = 1;
+      octx.beginPath(); octx.moveTo(q[0], q[1]); octx.lineTo(px, py); octx.stroke();
+      octx.globalAlpha = 1;
+    }
+    // Broca callout (text steps aside when a pin is in the way)
+    var bq = projectToScreen(BROCA.x, BROCA.y, BROCA.z);
+    if (bq && headOn) {
+      octx.globalAlpha = 0.9;
+      octx.strokeStyle = 'rgb(' + Math.round(pal.bc[0]) + ',' + Math.round(pal.bc[1]) + ',' + Math.round(pal.bc[2]) + ')';
+      octx.setLineDash([3, 3]);
+      octx.beginPath(); octx.moveTo(bq[0], bq[1]); octx.lineTo(bq[0] + 26, bq[1] - 22); octx.stroke();
+      octx.setLineDash([]);
+      octx.globalAlpha = 1;
+      octx.font = '12px system-ui, sans-serif';
+      var l1 = 'Broca\u2019s area', l2 = 'left IFG \u00b7 pod senses here';
+      var lw = Math.max(octx.measureText(l1).width, octx.measureText(l2).width);
+      var cands = [[30, -25], [30, 18], [-lw - 30, -25], [-lw - 30, 18]];
+      var bcol = 'rgb(' + Math.round(pal.bc[0]) + ',' + Math.round(pal.bc[1]) + ',' + Math.round(pal.bc[2]) + ')';
+      for (var ci = 0; ci < cands.length; ci++) {
+        var lx = bq[0] + cands[ci][0], ly = bq[1] + cands[ci][1];
+        var clash = false;
+        for (var cj = 0; cj < placed.length; cj++) {
+          var cx = Math.max(lx - 2, Math.min(placed[cj][0], lx + lw + 2));
+          var cy = Math.max(ly - 13, Math.min(placed[cj][1], ly + 14));
+          var ddx = placed[cj][0] - cx, ddy = placed[cj][1] - cy;
+          if (ddx * ddx + ddy * ddy < 196) { clash = true; break; }
+        }
+        if (!clash) {
+          octx.fillStyle = bcol;
+          octx.fillText(l1, lx, ly);
+          octx.fillStyle = inkColor;
+          octx.fillText(l2, lx, ly + 14);
+          break;
+        }
+      }
+      octx.globalAlpha = 1;
+    }
+  }
+
+  var running = true, visible = true;
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { rootMargin: '100px' }).observe(stage);
+  }
+
+  function applyXray() {
+    allMats.forEach(function (e) {
+      if (e.key === 'frame' || e.key === 'lens') {
+        e.m.transparent = true;
+        e.m.opacity = e.baseOp * (e.key === 'frame' ? (xrayOn ? 0.14 : 1) : (xrayOn ? 0.4 : 1));
+        e.m.needsUpdate = false;
+      }
+    });
+  }
+
+
+  function tick() {
+    if (!running) return;
+    requestAnimationFrame(tick);
+    if (!visible || W < 10) return;
+    if (RM) { cam.yaw = tgt.yaw; cam.pitch = tgt.pitch; cam.dist = tgt.dist; }
+    else {
+      cam.yaw += (tgt.yaw - cam.yaw) * 0.14;
+      cam.pitch += (tgt.pitch - cam.pitch) * 0.14;
+      cam.dist += (tgt.dist - cam.dist) * 0.14;
+    }
+    if (pending && Math.abs(tgt.yaw - cam.yaw) < 0.02 && Math.abs(tgt.pitch - cam.pitch) < 0.02 && Math.abs(tgt.dist - cam.dist) < 1) pending = false;
+    if (spinOn && !dragging && !pending) { cam.yaw += 0.0022; tgt.yaw = cam.yaw; }
+    curT += (tgtT - curT) * (RM ? 1 : 0.16);
+    var cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+    camera.position.set(
+      TARGET.x + cam.dist * sy * cp,
+      TARGET.y + cam.dist * sp,
+      TARGET.z + cam.dist * cy * cp
+    );
+    camera.lookAt(TARGET);
+    var t = (performance.now() - clock0) / 1000;
+    for (var i = 0; i < PARTS.length; i++) {
+      var p = PARTS[i];
+      p.group.visible = (xrayOn || !p.hidden) && true;
+      p.group.position.set(p.ex[0] * curT, p.ex[1] * curT, p.ex[2] * curT);
+    }
+    headGroup.visible = headOn;
+    brocaMesh.visible = true;
+    var pulse = 1 + 0.15 * Math.sin(t * 2.4);
+    brocaMesh.scale.set(pulse, pulse, pulse);
+    brocaMat.emissiveIntensity = 0.7 + 0.3 * Math.sin(t * 2.4);
+    var rd = byId.radar;
+    var beamOn = (selId === 'radome') || (selId === 'radar' && xrayOn) || stageIdx === 1;
+    rd.beamMat.opacity = beamOn ? 0.045 + 0.03 * (0.5 + 0.5 * Math.sin(t * 2.2)) : 0;
+    renderer.render(scene, camera);
+    drawOverlay();
+  }
+
+  /* ---------------- pins, chips, detail ---------------- */
+  var pinBtns = {};
+  PARTS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'st-pin';
+    b.textContent = String(p.idx);
+    b.setAttribute('data-tooltip', p.name);
+    b.setAttribute('aria-label', p.idx + '. ' + p.name);
+    b.addEventListener('click', function () { selectPart(p.id); });
+    pinLayer.appendChild(b);
+    pinBtns[p.id] = b;
+  });
+  var chipsEl = document.getElementById('st-chips');
+  var chipEls = {};
+  PARTS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'st-chip';
+    b.innerHTML = '<span class="st-n">' + p.idx + '</span>' + p.n;
+    b.setAttribute('aria-label', p.idx + '. ' + p.name);
+    b.addEventListener('click', function () { selectPart(p.id); });
+    chipsEl.appendChild(b);
+    chipEls[p.id] = b;
+  });
+  var icos = {};
+  rootEl.querySelectorAll('.st-dicon .st-ico').forEach(function (s) { icos[s.getAttribute('data-part')] = s; });
+  function selectPart(id) {
+    if (!byId[id]) return;
+    selId = id;
+    document.getElementById('st-dname').textContent = byId[id].name;
+    document.getElementById('st-dpart').textContent = byId[id].pn;
+    document.getElementById('st-dnum').textContent = 'Part ' + byId[id].idx + ' of 15';
+    document.getElementById('st-dwhat').textContent = byId[id].what;
+    document.getElementById('st-dhow').textContent = byId[id].how;
+    document.getElementById('st-dcost').textContent = byId[id].cost;
+    document.getElementById('st-dweight').textContent = byId[id].weight;
+    document.getElementById('st-dwhere').textContent = byId[id].where;
+    var ul = document.getElementById('st-dspecs');
+    ul.innerHTML = '';
+    byId[id].specs.forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      ul.appendChild(li);
+    });
+    Object.keys(icos).forEach(function (k) { icos[k].classList.toggle('on', k === id); });
+    Object.keys(chipEls).forEach(function (k) { chipEls[k].classList.toggle('is-sel', k === id); });
+    Object.keys(pinBtns).forEach(function (k) { pinBtns[k].classList.toggle('is-sel', k === id); });
+    applyHighlights();
+    saveState();
+  }
+
+  /* ---------------- signal-chain step-through ---------------- */
+  var STAGES = [
+    { n: '01', parts: ['eeg', 'fnirs', 'afe'],
+      cap: '01 · INTENT — dry EEG + fNIRS catch word-formulation at Broca’s area ≈300 ms before you mouth anything; the pod pre-wakes the decoder' },
+    { n: '02', parts: ['radar', 'radome'],
+      cap: '02 · SENSE — the bridge 60 GHz radar reads silent lip, jaw & tongue micro-motion; dual IMUs strip walking and head motion' },
+    { n: '03', parts: ['soc', 'mem'],
+      cap: '03 · DECODE — on glasses: the Ethos-U55 microNPU runs the 25 MB INT8 Conformer-CTC + your LoRA from 32 GB local storage in < 150 ms — no phone, no cloud' },
+    { n: '04', parts: ['radio', 'touch'],
+      cap: '04 · OUTPUT — BLE HID types into any paired device; bone-conduction says “Speak For Me”. Nothing ever leaves the glasses.' }
+  ];
+  var stageIdx = -1, playTimer = null, playBtn = document.getElementById('st-play'), capEl = document.getElementById('st-cap');
+  var stageBtnEls = [];
+  rootEl.querySelectorAll('.st-stagebtn').forEach(function (b) { stageBtnEls.push(b); });
+  function applyHighlights() {
+    PARTS.forEach(function (p) {
+      var inten = 0;
+      if (p.id === selId) inten = 0.45;
+      else if (stageIdx >= 0 && STAGES[stageIdx].parts.indexOf(p.id) >= 0) inten = 0.3;
+      p.group.traverse(function (o) {
+        if (o.material && o.material.emissive) {
+          if (inten > 0) { o.material.emissive.setRGB(pal.accent[0] / 255, pal.accent[1] / 255, pal.accent[2] / 255); o.material.emissiveIntensity = inten; }
+          else { o.material.emissiveIntensity = 0; }
+        }
+      });
+    });
+  }
+  function renderStageUi() {
+    stageBtnEls.forEach(function (b, i) { b.classList.toggle('is-on', i === stageIdx); b.setAttribute('aria-pressed', i === stageIdx ? 'true' : 'false'); });
+    capEl.textContent = stageIdx >= 0 ? STAGES[stageIdx].cap : '';
+  }
+  function setStage(idx, force) {
+    if (!force && idx === stageIdx) stageIdx = -1; else stageIdx = idx;
+    renderStageUi();
+    applyHighlights();
+  }
+  function stopPlay() {
+    if (playTimer) { clearInterval(playTimer); playTimer = null; }
+    playBtn.textContent = 'Play ▸';
+  }
+  playBtn.addEventListener('click', function () {
+    if (playTimer) { stopPlay(); return; }
+    setStage(0, true);
+    playBtn.textContent = 'Stop ▪';
+    playTimer = setInterval(function () {
+      var next = stageIdx + 1;
+      if (next >= STAGES.length) { stopPlay(); return; }
+      setStage(next, true);
+    }, 2600);
+  });
+  stageBtnEls.forEach(function (b, i) {
+    b.addEventListener('click', function () { stopPlay(); setStage(i, false); });
+  });
+
+  /* ---------------- controls ---------------- */
+  var slider = document.getElementById('st-explode');
+  var exval = document.getElementById('st-exval');
+  slider.addEventListener('input', function () {
+    tgtT = slider.value / 100;
+    exval.textContent = Math.round(tgtT * 100) + '%';
+  });
+  slider.addEventListener('change', saveState);
+  var chkX = document.getElementById('st-xray');
+  var chkL = document.getElementById('st-labels');
+  var chkS = document.getElementById('st-spin');
+  var chkH = document.getElementById('st-head');
+  chkX.checked = xrayOn; chkL.checked = labelsOn; chkS.checked = spinOn; chkH.checked = headOn;
+  chkX.addEventListener('change', function () { xrayOn = chkX.checked; applyXray(); saveState(); });
+  chkL.addEventListener('change', function () { labelsOn = chkL.checked; saveState(); });
+  chkS.addEventListener('change', function () { spinOn = chkS.checked; saveState(); });
+  chkH.addEventListener('change', function () { headOn = chkH.checked; saveState(); });
+  rootEl.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = VIEWS[b.getAttribute('data-view')];
+      tgt.yaw = v.yaw; tgt.pitch = v.pitch; tgt.dist = v.dist; pending = true;
+    });
+  });
+
+  /* ---------------- pointer interaction ---------------- */
+  stage.addEventListener('pointerdown', function (e) {
+    if (e.target !== stage && e.target !== canvas && e.target !== overlay) return;
+    stage.setPointerCapture(e.pointerId);
+    pts[e.pointerId] = [e.clientX, e.clientY];
+    dragging = true; moved = false; pending = false;
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  stage.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
+    var ids = Object.keys(pts);
+    if (ids.length >= 2) {
+      var a = pts[ids[0]], b2 = pts[ids[1]];
+      var d = Math.hypot(a[0] - b2[0], a[1] - b2[1]);
+      if (pinchD > 0) {
+        tgt.dist = Math.max(150, Math.min(700, tgt.dist * pinchD / d));
+        cam.dist = tgt.dist;
+      }
+      pinchD = d;
+      moved = true;
+      return;
+    }
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    tgt.yaw = cam.yaw = cam.yaw + dx * 0.008;
+    tgt.pitch = cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch + dy * 0.008));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  function endDrag(e) {
+    if (pts[e.pointerId]) delete pts[e.pointerId];
+    if (Object.keys(pts).length === 0) {
+      dragging = false; pinchD = 0;
+      if (!moved) pickPart(e);
+    }
+  }
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+  stage.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    tgt.dist = Math.max(150, Math.min(700, tgt.dist * Math.exp(e.deltaY * 0.0012)));
+  }, { passive: false });
+  function pickPart(e) {
+    var r = stage.getBoundingClientRect();
+    var mx = e.clientX - r.left, my = e.clientY - r.top;
+    var best = null, bd = 30;
+    for (var i = 0; i < PARTS.length; i++) {
+      var p = PARTS[i];
+      if (!p.group.visible) continue;
+      var q = projectToScreen(p.anchor[0] + p.ex[0] * curT, p.anchor[1] + p.ex[1] * curT, p.anchor[2] + p.ex[2] * curT);
+      if (!q) continue;
+      var d = Math.hypot(q[0] - mx, q[1] - my);
+      if (d < bd) { bd = d; best = p.id; }
+    }
+    if (best) selectPart(best);
+  }
+
+  /* ---------------- state persistence ---------------- */
+  var zc = window.zcode;
+  function saveState() {
+    if (!zc || !zc.setWidgetState) return;
+    try {
+      zc.setWidgetState({
+        modelContent: { part: selId },
+        privateContent: { explode: slider.value, xray: xrayOn, labels: labelsOn, spin: spinOn, head: headOn }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  (function restore() {
+    try {
+      var st = zc && zc.widgetState;
+      if (!st) return;
+      if (st.modelContent && st.modelContent.part && byId[st.modelContent.part]) selId = st.modelContent.part;
+      var pr = st.privateContent || {};
+      if (pr.explode != null && !isNaN(+pr.explode)) { slider.value = +pr.explode; tgtT = +pr.explode / 100; exval.textContent = Math.round(tgtT * 100) + '%'; }
+      if (pr.xray != null) { xrayOn = !!pr.xray; chkX.checked = xrayOn; }
+      if (pr.labels != null) { labelsOn = !!pr.labels; chkL.checked = labelsOn; }
+      if (pr.spin != null) { spinOn = !!pr.spin && !RM; chkS.checked = spinOn; }
+      if (pr.head != null) { headOn = !!pr.head; chkH.checked = headOn; }
+    } catch (e) {}
+  })();
+
+  applyXray();
+  selectPart(selId);
+  requestAnimationFrame(tick);
+})();
+</script>
+</div>

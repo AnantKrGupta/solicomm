@@ -1,0 +1,854 @@
+<div id="solicomm-s1-teardown">
+  <style>
+    #solicomm-s1-teardown { display: flex; flex-direction: column; gap: 14px; }
+    #solicomm-s1-teardown .st-sub { color: var(--muted-foreground); }
+    #solicomm-s1-teardown .st-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+    #solicomm-s1-teardown .st-ctl-group { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    #solicomm-s1-teardown .st-switches { display: flex; gap: 4px 14px; flex-wrap: wrap; }
+    #solicomm-s1-teardown .st-switches .form-check { margin-bottom: 0; }
+    #solicomm-s1-teardown .st-sliderrow { max-width: 560px; }
+    #solicomm-s1-teardown .st-sliderrow .form-label { display: flex; justify-content: space-between; margin-bottom: 2px; }
+    #solicomm-s1-teardown .st-stage { position: relative; }
+    #solicomm-s1-teardown canvas.st-canvas { width: 100%; height: min(60vw, 460px); min-height: 340px; display: block; touch-action: none; cursor: grab; }
+    #solicomm-s1-teardown canvas.st-canvas:active { cursor: grabbing; }
+    #solicomm-s1-teardown .st-pins { position: absolute; inset: 0; pointer-events: none; }
+    #solicomm-s1-teardown .st-pin { position: absolute; width: 21px; height: 21px; border-radius: 50%; transform: translate(-50%, -50%); border: 1px solid var(--border); background: var(--card); color: var(--card-foreground); font-size: 11px; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0; pointer-events: auto; cursor: pointer; }
+    #solicomm-s1-teardown .st-pin.is-sel { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    #solicomm-s1-teardown .st-hint { position: absolute; right: 6px; bottom: 4px; color: var(--muted-foreground); pointer-events: none; }
+    #solicomm-s1-teardown .st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    #solicomm-s1-teardown .st-chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--border); background: transparent; color: var(--foreground); border-radius: 999px; padding: 3px 10px 3px 4px; font-size: 12px; cursor: pointer; }
+    #solicomm-s1-teardown .st-chip .st-n { width: 18px; height: 18px; border-radius: 50%; background: var(--muted); color: var(--muted-foreground); display: inline-flex; align-items: center; justify-content: center; font-size: 11px; }
+    #solicomm-s1-teardown .st-chip.is-sel { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+    #solicomm-s1-teardown .st-chip.is-sel .st-n { background: var(--primary-foreground); color: var(--primary); }
+    #solicomm-s1-teardown .st-detail { padding: 12px 14px; }
+    #solicomm-s1-teardown .st-dhead { display: flex; align-items: flex-start; gap: 10px; }
+    #solicomm-s1-teardown .st-dhead .st-dicon { color: var(--primary); display: inline-flex; }
+    #solicomm-s1-teardown .st-dicon .st-ico { display: none; }
+    #solicomm-s1-teardown .st-dicon .st-ico.on { display: inline-flex; }
+    #solicomm-s1-teardown .st-dnum { margin-left: auto; color: var(--muted-foreground); font-size: 12px; white-space: nowrap; }
+    #solicomm-s1-teardown .st-dpart { color: var(--muted-foreground); display: block; }
+    #solicomm-s1-teardown .st-dhow { color: var(--muted-foreground); margin: 6px 0; }
+    #solicomm-s1-teardown .st-dspecs { list-style: none; margin: 6px 0 8px; padding: 0; display: flex; flex-wrap: wrap; gap: 2px 16px; }
+    #solicomm-s1-teardown .st-dspecs li { color: var(--muted-foreground); font-size: 12px; }
+    #solicomm-s1-teardown .st-dspecs li::before { content: "·"; margin-right: 6px; color: var(--primary); }
+    #solicomm-s1-teardown .st-dmeta { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12px; color: var(--muted-foreground); border-top: 1px solid var(--border); padding-top: 8px; }
+    #solicomm-s1-teardown .st-dmeta b { color: var(--foreground); font-weight: 500; }
+    #solicomm-s1-teardown .st-pipe { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr; gap: 8px; align-items: start; }
+    #solicomm-s1-teardown .st-arrow { color: var(--muted-foreground); display: flex; align-items: center; padding-top: 2px; }
+    #solicomm-s1-teardown .st-stagecard { min-width: 0; }
+    #solicomm-s1-teardown .st-stagehead { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
+    #solicomm-s1-teardown .st-stagehead b { font-weight: 500; }
+    #solicomm-s1-teardown .st-stagehead svg { color: var(--primary); }
+    #solicomm-s1-teardown .st-stagecard p { margin: 0 0 5px; color: var(--muted-foreground); font-size: 12px; }
+    #solicomm-s1-teardown .st-kv { color: var(--foreground); font-size: 11px; }
+    @media (max-width: 760px) {
+      #solicomm-s1-teardown .st-pipe { grid-template-columns: 1fr 1fr; }
+      #solicomm-s1-teardown .st-arrow { display: none; }
+    }
+    #solicomm-s1-teardown .st-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    #solicomm-s1-teardown .st-foot { color: var(--muted-foreground); }
+  </style>
+
+  <div>
+    <h3>Solicomm S1 — full internal teardown</h3>
+    <div class="st-sub">Non-contact 60&nbsp;GHz silent-speech smart glasses · drag the model, explode it, click any part to see what it is and how it works</div>
+  </div>
+
+  <div class="viz-grid" aria-label="Key specifications">
+    <div class="card viz-stat"><div class="text-muted">Micro-radar</div><div class="viz-stat-value">60 GHz</div><div class="text-small text-muted">FMCW · 1 Tx / 3 Rx AoP</div></div>
+    <div class="card viz-stat"><div class="text-muted">All-day weight</div><div class="viz-stat-value">&lt; 38 g</div><div class="text-small text-muted">TR90 frame · Rx-ready</div></div>
+    <div class="card viz-stat"><div class="text-muted">Silent speech → text</div><div class="viz-stat-value">&lt; 200 ms</div><div class="text-small text-muted">on-device · EN · HI · Hinglish</div></div>
+    <div class="card viz-stat"><div class="text-muted">Silent typing speed</div><div class="viz-stat-value">180–200 WPM</div><div class="text-small text-muted">4× faster than a keyboard</div></div>
+  </div>
+
+  <div class="st-controls">
+    <div class="st-ctl-group" role="group" aria-label="Camera presets">
+      <button class="btn btn-sm" type="button" data-view="iso">3/4 view</button>
+      <button class="btn btn-sm" type="button" data-view="front">Front</button>
+      <button class="btn btn-sm" type="button" data-view="side">Side</button>
+      <button class="btn btn-sm" type="button" data-view="top">Top</button>
+    </div>
+    <div class="st-switches">
+      <label class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="st-xray" checked><span class="form-check-label">X-ray shell</span></label>
+      <label class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="st-labels" checked><span class="form-check-label">Part labels</span></label>
+      <label class="form-check form-switch form-check-inline"><input class="form-check-input" type="checkbox" id="st-spin" checked><span class="form-check-label">Auto-spin</span></label>
+    </div>
+  </div>
+  <div class="st-sliderrow">
+    <span class="form-label"><span>Assembled ↔ exploded</span><b id="st-exval" class="tabular-nums">0%</b></span>
+    <input type="range" class="form-range" id="st-explode" min="0" max="100" value="0" aria-label="Explode amount">
+  </div>
+
+  <div class="st-stage">
+    <canvas id="st-canvas" class="st-canvas" aria-label="Interactive 3D exploded view of Solicomm S1 glasses. Drag to rotate, scroll to zoom, click a part or its numbered pin for details."></canvas>
+    <div class="st-pins" id="st-pins"></div>
+    <div class="st-hint text-small">drag rotate · scroll zoom · click a part</div>
+  </div>
+
+  <div class="st-chips" id="st-chips" role="group" aria-label="Components"></div>
+
+  <div class="card st-detail" aria-live="polite">
+    <div class="st-dhead">
+      <span class="st-dicon" id="st-dicons" aria-hidden="true">
+        <span class="st-ico" data-part="radar"><i data-lucide="radar"></i></span>
+        <span class="st-ico" data-part="radome"><i data-lucide="shield"></i></span>
+        <span class="st-ico" data-part="imu"><i data-lucide="move-3d"></i></span>
+        <span class="st-ico" data-part="flex"><i data-lucide="circuit-board"></i></span>
+        <span class="st-ico" data-part="soc"><i data-lucide="cpu"></i></span>
+        <span class="st-ico" data-part="pmic"><i data-lucide="zap"></i></span>
+        <span class="st-ico" data-part="batr"><i data-lucide="battery-medium"></i></span>
+        <span class="st-ico" data-part="batl"><i data-lucide="battery-medium"></i></span>
+        <span class="st-ico" data-part="touch"><i data-lucide="hand"></i></span>
+        <span class="st-ico" data-part="haptic"><i data-lucide="vibrate"></i></span>
+        <span class="st-ico" data-part="usb"><i data-lucide="usb"></i></span>
+        <span class="st-ico" data-part="frame"><i data-lucide="glasses"></i></span>
+        <span class="st-ico" data-part="lens"><i data-lucide="eye"></i></span>
+      </span>
+      <div>
+        <b id="st-dname">—</b>
+        <span class="st-dpart text-small" id="st-dpart">—</span>
+      </div>
+      <span class="st-dnum" id="st-dnum"></span>
+    </div>
+    <p id="st-dwhat"></p>
+    <p class="st-dhow" id="st-dhow"></p>
+    <ul class="st-dspecs" id="st-dspecs"></ul>
+    <div class="st-dmeta">
+      <span>unit cost <b id="st-dcost" class="tabular-nums">—</b></span>
+      <span>weight <b id="st-dweight" class="tabular-nums">—</b></span>
+      <span>location <b id="st-dwhere">—</b></span>
+    </div>
+  </div>
+
+  <hr>
+
+  <div>
+    <h3>How silent speech becomes text — the full signal chain</h3>
+    <div class="st-pipe">
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">01</span><i data-lucide="radar" aria-hidden="true"></i><b>SENSE</b></div>
+        <p>60 GHz chirps bounce off the face; sub-millimetre motion of lips, jaw and tongue shows up as micro-Doppler phase shifts. No mic, no camera, no electrodes.</p>
+        <div class="st-kv">100–200 Hz chirps · 3–12 cm cone · 200 Hz IMU ego-motion log</div>
+      </div>
+      <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">02</span><i data-lucide="filter" aria-hidden="true"></i><b>GATE</b></div>
+        <p>On-glasses TinyML (&lt;150 KB CNN) + adaptive NLMS filter strip walking, metro vibration and head turns. The radio only wakes for real silent speech — no false triggers.</p>
+        <div class="st-kv">&lt;150 KB gate · 8–10 hr battery · zero cloud</div>
+      </div>
+      <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">03</span><i data-lucide="languages" aria-hidden="true"></i><b>DECODE</b></div>
+        <p>Encrypted BLE 5.3 (&lt;8 ms) hands phase spectrograms to the 25 MB Conformer-CTC on your phone. A 90-second LoRA calibration adapts to your facial anatomy.</p>
+        <div class="st-kv">25 MB INT8 · &lt;120 ms · EN · HI · Hinglish</div>
+      </div>
+      <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
+      <div class="st-stagecard">
+        <div class="st-stagehead"><span class="viz-badge">04</span><i data-lucide="keyboard" aria-hidden="true"></i><b>OUTPUT</b></div>
+        <p>Types as a standard Bluetooth keyboard into any app — WhatsApp, ChatGPT, Docs, Cursor — plus “Speak For Me” voice-out for speech-impaired users.</p>
+        <div class="st-kv">BLE HID · any app · DPDP-safe, raw RF never leaves you</div>
+      </div>
+    </div>
+    <div class="st-sub text-small" style="margin-top:8px">End-to-end &lt; 200 ms — sense ~40 ms · gate ~20 ms · BLE &lt;8 ms · decode &lt;120 ms · output ~10 ms</div>
+  </div>
+
+  <hr>
+
+  <div>
+    <h3>Bill of materials — every subsystem and its cost curve</h3>
+    <div class="table-responsive">
+      <table class="table table-sm">
+        <thead>
+          <tr><th>Subsystem</th><th>Component / spec</th><th>What it does</th><th class="text-end">Proto ₹</th><th class="text-end">Pilot ₹</th><th class="text-end">Scale ₹</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>RF micro-radar</td><td>Infineon BGT60TR13C · 60 GHz FMCW 1Tx/3Rx AoP</td><td>Non-contact sub-mm lip, jaw &amp; tongue phase tracking</td><td class="text-end tabular-nums">2,000</td><td class="text-end tabular-nums">1,200</td><td class="text-end tabular-nums">600</td></tr>
+          <tr><td>Motion sensor</td><td>Bosch BMI270 · 6-axis IMU</td><td>Cancels walking, metro vibration &amp; head-nod artifacts</td><td class="text-end tabular-nums">235</td><td class="text-end tabular-nums">120</td><td class="text-end tabular-nums">68</td></tr>
+          <tr><td>Compute &amp; BLE</td><td>Nordic nRF5340 · dual Cortex-M33</td><td>Radar SPI DMA, TinyML gate, BLE 5.3 streaming</td><td class="text-end tabular-nums">715</td><td class="text-end tabular-nums">435</td><td class="text-end tabular-nums">260</td></tr>
+          <tr><td>Power management</td><td>Nordic nPM1300 PMIC + USB-C magnetic pogo</td><td>Duty cycling, fuel gauge, fast charging</td><td class="text-end tabular-nums">295</td><td class="text-end tabular-nums">165</td><td class="text-end tabular-nums">88</td></tr>
+          <tr><td>Batteries</td><td>2 × curved 140 mAh LiPo (280 mAh)</td><td>Balanced temple weight · 8–10 hr mixed wear</td><td class="text-end tabular-nums">925</td><td class="text-end tabular-nums">520</td><td class="text-end tabular-nums">285</td></tr>
+          <tr><td>UX &amp; feedback</td><td>Capacitive slider + LRA haptic + bone-conduction pad</td><td>Discreet wake, confirmation pulse, private audio</td><td class="text-end tabular-nums">795</td><td class="text-end tabular-nums">450</td><td class="text-end tabular-nums">245</td></tr>
+          <tr><td>Frame &amp; radome</td><td>TR90 / titanium hinges / RF-transparent windows</td><td>Everyday Rx-ready eyewear under 38 g</td><td class="text-end tabular-nums">4,400</td><td class="text-end tabular-nums">2,100</td><td class="text-end tabular-nums">1,050</td></tr>
+          <tr><td>PCBs &amp; EMS</td><td>Rigid-flex 6-layer RF PCB + calibration</td><td>Impedance-matched RF routing, end-of-line test</td><td class="text-end tabular-nums">11,800</td><td class="text-end tabular-nums">3,100</td><td class="text-end tabular-nums">1,350</td></tr>
+          <tr><td>Packaging</td><td>Charging pouch / magnetic dock + retail box</td><td>Daily carry protection &amp; top-up power</td><td class="text-end tabular-nums">1,700</td><td class="text-end tabular-nums">850</td><td class="text-end tabular-nums">410</td></tr>
+          <tr><td><b>Total (excl. NRE tooling)</b></td><td colspan="2">₹22,865 proto → ₹8,940 pilot (1k) → ₹4,356 mass (25k)</td><td class="text-end tabular-nums"><b>22,865</b></td><td class="text-end tabular-nums"><b>8,940</b></td><td class="text-end tabular-nums"><b>4,356</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="st-sub text-small">Landed COGS: ~₹10,500 pilot (1k units) → ~₹5,500 at 10k+ scale · retail ₹19,999 · founder early-bird ₹14,999</div>
+    <div class="st-badges" style="margin-top:10px">
+      <span class="viz-badge">BIS CRS · IS 13252 / 16046</span>
+      <span class="viz-badge">WPC ETA · 57–64 GHz + BLE</span>
+      <span class="viz-badge">SAR &lt; 1 mW avg</span>
+      <span class="viz-badge">DPDP-safe · zero cloud biometrics</span>
+      <span class="viz-badge">FCC / CE · export roadmap</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var ROOT_ID = 'solicomm-s1-teardown';
+  var rootEl = document.getElementById(ROOT_ID);
+  if (!rootEl) return;
+  var canvas = document.getElementById('st-canvas');
+  var ctx = canvas.getContext('2d');
+  var pinLayer = document.getElementById('st-pins');
+  var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------------- palette (theme-aware, resolved to rgb via 1px canvas) ---------------- */
+  var pal = {};
+  var colorProbe = document.createElement('canvas');
+  colorProbe.width = 1; colorProbe.height = 1;
+  var pctx = colorProbe.getContext('2d');
+  function toRGB(str) {
+    try {
+      pctx.fillStyle = '#000';
+      pctx.fillStyle = str;
+      pctx.fillRect(0, 0, 1, 1);
+      var d = pctx.getImageData(0, 0, 1, 1).data;
+      return [d[0], d[1], d[2]];
+    } catch (e) { return [128, 128, 128]; }
+  }
+  function cssVar(n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function mix(a, b, t) { return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]; }
+  function rgbS(c, f, a) {
+    var r = Math.round(Math.min(255, c[0] * f)), g = Math.round(Math.min(255, c[1] * f)), b = Math.round(Math.min(255, c[2] * f));
+    return a >= 1 ? 'rgb(' + r + ',' + g + ',' + b + ')' : 'rgba(' + r + ',' + g + ',' + b + ',' + a + ')';
+  }
+  function resolvePalette() {
+    var bg = toRGB(cssVar('--background') || '#fff');
+    var fg = toRGB(cssVar('--foreground') || '#111');
+    var blue = toRGB(cssVar('--blue') || '#36f');
+    var green = toRGB(cssVar('--green') || '#2a2');
+    var orange = toRGB(cssVar('--orange') || '#f80');
+    var purple = toRGB(cssVar('--purple') || '#84c');
+    var yellow = toRGB(cssVar('--yellow') || '#eb0');
+    var red = toRGB(cssVar('--red') || '#e44');
+    var mid = mix(bg, fg, 0.55);
+    pal = {
+      frame: mix(bg, fg, 0.6),
+      metal: mix(mid, [255, 255, 255], 0.35),
+      pcb: mix(green, mid, 0.18),
+      gold: mix(yellow, [255, 255, 255], 0.25),
+      chip: mix(bg, fg, 0.78),
+      chip2: mix(purple, mid, 0.25),
+      battery: mix(orange, mid, 0.15),
+      lens: mix(blue, mid, 0.25),
+      radome: mix(blue, mid, 0.1),
+      haptic: mix(red, mid, 0.2),
+      bc: mix(orange, [255, 255, 255], 0.15),
+      pad: mix(mid, [255, 255, 255], 0.5),
+      touch: mix(yellow, mid, 0.1),
+      beam: mix(blue, mid, 0.1),
+      led: mix(green, [255, 255, 255], 0.35),
+      accent: toRGB(cssVar('--primary') || '#36f'),
+      ink: mix(bg, fg, 0.62)
+    };
+  }
+  resolvePalette();
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', resolvePalette);
+
+  /* ---------------- part data ---------------- */
+  var PARTS = [
+    { id: 'radar', n: 'Radar', name: '60 GHz FMCW micro-radar', pn: 'Infineon BGT60TR13C', icon: 'radar',
+      what: 'The non-contact sensor that “sees” silent lip, jaw and tongue motion as sub-millimetre phase shifts of reflected 60 GHz waves — no microphone, no camera, no skin electrodes.',
+      how: 'The single chip fires duty-cycled FMCW chirps (100–200 Hz active, 10 Hz standby) through the bridge radome. Moving skin shifts the reflected wave phase by micrometres; the 3 Rx antennas capture that micro-Doppler signature across a 3–12 cm near-field cone covering the lips, cheeks, jaw and tongue base. Raw IQ frames stream over SPI DMA to the SoC.',
+      specs: ['57–64 GHz · 1 Tx / 3 Rx', 'Antenna-on-package — zero external RF parts', 'Cone: lips · cheeks · jaw · tongue base', '< 1 mW avg radiated power (SAR-safe)'],
+      cost: '₹2,000 → ₹600', weight: '≈0.9 g', where: 'nose bridge', hidden: 1,
+      ex: [0, -4, 62], anchor: [0, -2, -6] },
+    { id: 'radome', n: 'Radome', name: 'RF-transparent radome window', pn: 'bridge housing moulding', icon: 'shield',
+      what: 'The only “window” the radar shoots through — engineered to pass 57–64 GHz almost losslessly while sealing out dust, sweat and rain.',
+      how: 'Molded from an RF-transparent TR90 blend as part of the bridge housing. Its curvature keeps the antenna near-field pattern intact, and patent #1 covers exactly this bridge AoP antenna placement.',
+      specs: ['< 0.5 dB loss at 60 GHz', 'Sealed everyday-wear window', 'Patent: bridge AoP antenna geometry'],
+      cost: 'in frame mould ₹4,400 → ₹1,050', weight: '≈0.3 g', where: 'lower bridge, facing the mouth',
+      ex: [0, -26, 38], anchor: [0, -6, -7] },
+    { id: 'imu', n: 'IMU', name: '6-axis motion IMU', pn: 'Bosch BMI270', icon: 'move-3d',
+      what: 'Measures the glasses’ own motion 200 times per second, so walking, metro vibration and head turns can be subtracted from the radar signal.',
+      how: 'Co-located with the radar on the same rigid bridge body, its 200 Hz accel + gyro vectors drive an adaptive NLMS filter that cancels ego-motion from the radar phase stream — the reason silent speech keeps working while you walk.',
+      specs: ['200 Hz accel + gyro', 'Co-located with radar (same rigid body)', 'NLMS adaptive cancellation'],
+      cost: '₹235 → ₹68', weight: '≈0.05 g', where: 'bridge, beside the radar', hidden: 1,
+      ex: [20, 14, 38], anchor: [5.5, 3, -5] },
+    { id: 'flex', n: 'Flex PCB', name: 'Rigid-flex RF PCB network', pn: '6-layer rigid-flex', icon: 'circuit-board',
+      what: 'The wiring backbone: one 6-layer rigid-flex system carries 60 GHz signals and power from the bridge radar into both temples.',
+      how: 'Impedance-matched flex tails route through hidden channels along the rim top bar into the temples. Every unit is RF-calibrated at end-of-line by the Indian EMS partner before shipping.',
+      specs: ['6-layer rigid-flex', 'Impedance-matched 60 GHz routing', 'End-of-line RF calibration'],
+      cost: '₹11,800 → ₹1,350 (with EMS)', weight: '≈1.6 g (all boards)', where: 'bridge → both temples', hidden: 1,
+      ex: [0, 42, 20], anchor: [0, 6, -5] },
+    { id: 'soc', n: 'SoC', name: 'Dual-core SoC + BLE radio', pn: 'Nordic nRF5340', icon: 'cpu',
+      what: 'The glasses’ brain: runs the TinyML wake gate locally and streams radar telemetry to your phone over encrypted BLE 5.3.',
+      how: 'The app core (Cortex-M33) frames radar chirps, syncs the IMU and runs the <150 KB 1D-CNN articulation gate, so the radio only streams during real silent speech. The network core keeps the low-latency BLE 5.3 isochronous link (<8 ms transport) alive.',
+      specs: ['2× Cortex-M33 cores', 'TinyML AAD gate < 150 KB', 'BLE 5.3 isochronous / L2CAP CoC'],
+      cost: '₹715 → ₹260', weight: '≈0.4 g', where: 'right temple', hidden: 1,
+      ex: [34, 28, -14], anchor: [70, 7.5, -38] },
+    { id: 'pmic', n: 'PMIC', name: 'Power management + charging', pn: 'Nordic nPM1300', icon: 'zap',
+      what: 'Duty-cycles every power rail, gauges the LiPo cells and manages fast charging from the magnetic pogo port.',
+      how: 'Radar, IMU and radio are clock-gated between chirp bursts; the PMIC’s load switches and fuel gauge squeeze 8–10 hours of mixed wear out of just 280 mAh.',
+      specs: ['Buck/boost rails · duty cycling', 'LiPo fuel gauge', 'USB-C magnetic pogo input'],
+      cost: '₹295 → ₹88', weight: '≈0.2 g', where: 'right temple, behind the SoC', hidden: 1,
+      ex: [36, 4, -24], anchor: [70, 6.4, -54] },
+    { id: 'batr', n: 'Cell · R', name: 'Curved LiPo cell (right)', pn: '140 mAh curved LiPo', icon: 'battery-medium',
+      what: 'One curved 140 mAh cell per temple — balanced weight on both sides of the head, all-day runtime.',
+      how: '280 mAh total feeds the duty-cycled load profile (radar chirp bursts + BLE bursts). 8–10 h of mixed wear; the magnetic charging pouch tops the cells up without any cable.',
+      specs: ['2 × 140 mAh = 280 mAh', 'Curved to match the temple profile', '8–10 h mixed wear'],
+      cost: '₹925 → ₹285 (pair)', weight: '≈4 g each', where: 'right temple, rear', hidden: 1,
+      ex: [22, -14, -30], anchor: [70, -0.2, -81] },
+    { id: 'batl', n: 'Cell · L', name: 'Curved LiPo cell (left)', pn: '140 mAh curved LiPo', icon: 'battery-medium',
+      what: 'The left temple’s cell — mirrors the right so the glasses feel weight-neutral on the face.',
+      how: 'Sits mid-temple, low and close to the ear, keeping the centre of mass near the head. Both cells charge in parallel through the pogo port and the charging pouch dock.',
+      specs: ['140 mAh curved LiPo', 'Balances right-temple electronics', 'Parallel charging via pogo'],
+      cost: '₹925 → ₹285 (pair)', weight: '≈4 g each', where: 'left temple, mid', hidden: 1,
+      ex: [-22, -14, -30], anchor: [-70, 1, -72] },
+    { id: 'touch', n: 'Touch', name: 'Capacitive touch slider', pn: 'self-capacitance strip', icon: 'hand',
+      what: 'Tap-to-talk: a discrete tap wakes the radar gate; a slide adjusts lexicons, volume or AI macros — no desktop hotkey needed.',
+      how: 'A self-capacitance strip on the temple’s outer face distinguishes tap from slide gestures, even on the move, and hands the wake event straight to the TinyML gate.',
+      specs: ['Tap = wake · slide = control', 'Works hands-free on the move', 'Replaces desktop Alt-key lock-in'],
+      cost: '₹795 → ₹245 (UX group)', weight: '≈0.4 g', where: 'right temple, outer face',
+      ex: [42, 12, -20], anchor: [73, 6.5, -30] },
+    { id: 'haptic', n: 'Haptic', name: 'LRA haptic + bone-conduction pad', pn: 'LRA coin + BC transducer', icon: 'vibrate',
+      what: 'Silent confirmations you can feel — and optional private voice for users who cannot speak at all.',
+      how: 'An LRA coin motor in the left temple pulses on wake, decode and errors. The bone-conduction pad behind the ear drives “Speak For Me”: decoded text is spoken aloud through the pad for speech-impaired users during real conversations.',
+      specs: ['LRA confirmation pulses', 'Bone-conduction voice-out', '“Speak For Me” assistive mode'],
+      cost: '₹795 → ₹245 (UX group)', weight: '≈0.9 g', where: 'left temple + ear tip', hidden: 1,
+      ex: [-50, 16, -22], anchor: [-70, 6.5, -36] },
+    { id: 'usb', n: 'Pogo', name: 'Magnetic pogo port', pn: 'USB-C magnetic 4-pin', icon: 'usb',
+      what: 'Snap-on charging and firmware updates at the temple tip — no fiddly socket to wear out.',
+      how: 'The magnetic 4-pin pogo connector carries USB-C power and data. The companion app pushes OTA firmware and new language packs through it; the charging pouch dock uses the same contact points.',
+      specs: ['Magnetic snap · USB-C', 'OTA firmware & language packs', 'Charging-pouch dock compatible'],
+      cost: 'in power group', weight: '≈0.3 g', where: 'right temple tip',
+      ex: [26, -16, -26], anchor: [57, -10, -142] },
+    { id: 'frame', n: 'Frame', name: 'TR90 frame + titanium hinges', pn: 'Indian-molded TR90 / Ti hinges', icon: 'glasses',
+      what: 'Ordinary-looking prescription eyewear — the disguise that makes silent speech socially wearable.',
+      how: 'Indian-molded TR90 nylon front with titanium hinges; hidden channels inside the rim top bar and temples carry the flex PCB and cells. Everything is designed against a <38 g budget so it disappears on the face.',
+      specs: ['TR90 nylon + titanium hinges', 'Rx-ready lens mounts & nose pads', 'RF windows molded into the bridge'],
+      cost: '₹4,400 → ₹1,050', weight: '≈16 g (with hinges)', where: 'the whole shell',
+      ex: [0, 0, 0], anchor: [-46, 24, 0] },
+    { id: 'lens', n: 'Lens', name: 'Prescription lens', pn: 'standard Rx optics', icon: 'eye',
+      what: 'Ordinary prescription optics cut by any optical lab — no display, no waveguide, no extra weight in front of your eyes.',
+      how: 'Deliberately zero display optics: lenses stay standard (₹2,499–4,999 Rx attach at retail) because the output lives on your phone or laptop, not on the lens. Retail optical partners fit Rx during try-ons.',
+      specs: ['Any optical lab can cut Rx', '₹2,499–4,999 retail attach', 'Zero display optics by design'],
+      cost: '₹2,499–4,999 (attach)', weight: '≈7.5 g / pair', where: 'rim openings',
+      ex: [0, 0, 66], anchor: [-46, 0, 2] }
+  ];
+  var byId = {};
+  PARTS.forEach(function (p, i) { p.idx = i + 1; byId[p.id] = p; });
+
+  /* ---------------- geometry helpers ---------------- */
+  function F(p, v, key, alpha) { p.faces.push({ v: v.map(function (q) { return q.slice(); }), key: key, alpha: alpha == null ? 1 : alpha }); }
+  function box(p, cx, cy, cz, sx, sy, sz, key, alpha) {
+    var x0 = cx - sx / 2, x1 = cx + sx / 2, y0 = cy - sy / 2, y1 = cy + sy / 2, z0 = cz - sz / 2, z1 = cz + sz / 2;
+    var v = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]];
+    var q = [[0, 1, 2, 3], [7, 6, 5, 4], [0, 4, 5, 1], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]];
+    for (var i = 0; i < q.length; i++) F(p, q[i].map(function (k) { return v[k]; }), key, alpha);
+  }
+  function rrectPts(cx, cy, w, h, r, per) {
+    var pts = [], x1 = cx + w / 2, y1 = cy + h / 2, x0 = cx - w / 2, y0 = cy - h / 2;
+    var corners = [[x1 - r, y1 - r, 0, Math.PI / 2], [x0 + r, y1 - r, Math.PI / 2, Math.PI], [x0 + r, y0 + r, Math.PI, Math.PI * 1.5], [x1 - r, y0 + r, Math.PI * 1.5, Math.PI * 2]];
+    for (var c = 0; c < 4; c++) {
+      var co = corners[c];
+      for (var i = 0; i <= per; i++) {
+        var a = co[2] + (co[3] - co[2]) * i / per;
+        pts.push([co[0] + r * Math.cos(a), co[1] + r * Math.sin(a)]);
+      }
+    }
+    return pts;
+  }
+  function ringRim(p, cx, cy, w, h, r, t, zT) {
+    var O = rrectPts(cx, cy, w, h, r, 6), I = rrectPts(cx, cy, w - 2 * t, h - 2 * t, Math.max(1.5, r - t), 6);
+    var n = O.length;
+    for (var i = 0; i < n; i++) {
+      var j = (i + 1) % n;
+      var o0 = [O[i][0], O[i][1], zT], o1 = [O[j][0], O[j][1], zT], o0b = [O[i][0], O[i][1], -zT], o1b = [O[j][0], O[j][1], -zT];
+      var i0 = [I[i][0], I[i][1], zT], i1 = [I[j][0], I[j][1], zT], i0b = [I[i][0], I[i][1], -zT], i1b = [I[j][0], I[j][1], -zT];
+      F(p, [o0, o1, i1, i0], 'frame');
+      F(p, [o0b, i0b, i1b, o1b], 'frame');
+      F(p, [o0, o1, o1b, o0b], 'frame');
+      F(p, [i0, i1, i1b, i0b], 'frame');
+    }
+  }
+  function lensPlate(p, cx, cy) {
+    var pts = rrectPts(cx, cy, 46, 36, 7, 6), n = pts.length, zT = 0.6;
+    var front = [], back = [];
+    for (var i = 0; i < n; i++) { front.push([pts[i][0], pts[i][1], zT]); back.push([pts[i][0], pts[i][1], -zT]); }
+    F(p, front, 'lens', 0.16);
+    F(p, back.slice().reverse(), 'lens', 0.16);
+    for (var k = 0; k < n; k++) {
+      var j = (k + 1) % n;
+      F(p, [front[k], front[j], back[j], back[k]], 'lens', 0.22);
+    }
+  }
+  function templeArm(p, s) {
+    var P0 = [s * 70, 7, -2], P1 = [s * 71, 6, -112], P2 = [s * 60, -10, -138];
+    var N = 10, rings = [];
+    for (var i = 0; i <= N; i++) {
+      var t = i / N, a = 1 - t;
+      var c = [
+        a * a * P0[0] + 2 * a * t * P1[0] + t * t * P2[0],
+        a * a * P0[1] + 2 * a * t * P1[1] + t * t * P2[1],
+        a * a * P0[2] + 2 * a * t * P1[2] + t * t * P2[2]
+      ];
+      var d = [
+        2 * a * (P1[0] - P0[0]) + 2 * t * (P2[0] - P1[0]),
+        2 * a * (P1[1] - P0[1]) + 2 * t * (P2[1] - P1[1]),
+        2 * a * (P1[2] - P0[2]) + 2 * t * (P2[2] - P1[2])
+      ];
+      var dl = Math.sqrt(d[0] * d[0] + d[1] * d[1] + d[2] * d[2]) || 1;
+      d = [d[0] / dl, d[1] / dl, d[2] / dl];
+      rings.push({ c: c, d: d, w: 3 - 1.1 * t, h: 7 - 2.2 * t });
+    }
+    function corner2(R, sw, vh) {
+      var dx = -R.d[2], dz = R.d[0];
+      var dl = Math.sqrt(dx * dx + dz * dz) || 1;
+      return [R.c[0] + (dx / dl) * sw * R.w, R.c[1] + vh * R.h, R.c[2] + (dz / dl) * sw * R.w];
+    }
+    function ringCorners(R) {
+      return [corner2(R, -1, -1), corner2(R, 1, -1), corner2(R, 1, 1), corner2(R, -1, 1)];
+    }
+    for (var k = 0; k < N; k++) {
+      var A = ringCorners(rings[k]), B = ringCorners(rings[k + 1]);
+      for (var e = 0; e < 4; e++) {
+        var e2 = (e + 1) % 4;
+        F(p, [A[e], A[e2], B[e2], B[e]], 'frame');
+      }
+    }
+    var C0 = ringCorners(rings[0]), CN = ringCorners(rings[N]);
+    F(p, [C0[0], C0[1], C0[2], C0[3]], 'frame');
+    F(p, [CN[3], CN[2], CN[1], CN[0]], 'frame');
+  }
+  function hingeCyl(p, s) {
+    var cx = s * 69.5, cz = -3, r = 2.3, y0 = 1.5, y1 = 11.5, n = 10;
+    var ring = [];
+    for (var i = 0; i < n; i++) {
+      var a = i / n * Math.PI * 2;
+      ring.push([cx + r * Math.cos(a), 0, cz + r * Math.sin(a)]);
+    }
+    for (var k = 0; k < n; k++) {
+      var j = (k + 1) % n;
+      F(p, [[ring[k][0], y0, ring[k][2]], [ring[j][0], y0, ring[j][2]], [ring[j][0], y1, ring[j][2]], [ring[k][0], y1, ring[k][2]]], 'metal');
+    }
+    var bot = [], top = [];
+    for (var m = 0; m < n; m++) { bot.push([ring[m][0], y0, ring[m][2]]); top.push([ring[m][0], y1, ring[m][2]]); }
+    F(p, bot, 'metal'); F(p, top.slice().reverse(), 'metal');
+  }
+  function buildGeometry() {
+    PARTS.forEach(function (p) { p.faces = []; p.beam = null; });
+    var fr = byId.frame;
+    ringRim(fr, -46, 0, 56, 46, 12, 5, 2.75);
+    ringRim(fr, 46, 0, 56, 46, 12, 5, 2.75);
+    box(fr, 0, 13, 0, 48, 13, 6, 'frame');
+    box(fr, 0, 1, -3, 15, 13, 10, 'frame');
+    templeArm(fr, 1); templeArm(fr, -1);
+    hingeCyl(fr, 1); hingeCyl(fr, -1);
+    box(fr, 8, -10, -4, 2.4, 5.5, 2.6, 'pad', 0.8);
+    box(fr, -8, -10, -4, 2.4, 5.5, 2.6, 'pad', 0.8);
+
+    var rd = byId.radar;
+    box(rd, 0, 1, -3, 7.5, 0.8, 6.5, 'pcb');
+    box(rd, -2, 0.5, -4.8, 2, 0.12, 2, 'gold');
+    box(rd, 2, 0.5, -4.8, 2, 0.12, 2, 'gold');
+    box(rd, -2, 0.5, -1.2, 2, 0.12, 2, 'gold');
+    box(rd, 2, 0.5, -1.2, 2, 0.12, 2, 'gold');
+    // beam cone toward the mouth
+    var apex = [0, -6, -3.5], dir = [0, -0.951, -0.31], L = 40, rx = 14, rz = 10;
+    var u = [1, 0, 0];
+    var v = [u[1] * dir[2] - u[2] * dir[1], u[2] * dir[0] - u[0] * dir[2], u[0] * dir[1] - u[1] * dir[0]];
+    var vl = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1;
+    v = [v[0] / vl, v[1] / vl, v[2] / vl];
+    var baseC = [apex[0] + dir[0] * L, apex[1] + dir[1] * L, apex[2] + dir[2] * L];
+    var ring = [], SEG = 12;
+    for (var si = 0; si < SEG; si++) {
+      var th = si / SEG * Math.PI * 2, cs = Math.cos(th), sn = Math.sin(th);
+      ring.push([baseC[0] + u[0] * rx * cs + v[0] * rz * sn, baseC[1] + u[1] * rx * cs + v[1] * rz * sn, baseC[2] + u[2] * rx * cs + v[2] * rz * sn]);
+    }
+    var beamFaces = [];
+    for (var bi = 0; bi < SEG; bi++) {
+      var bj = (bi + 1) % SEG;
+      beamFaces.push({ v: [apex.slice(), ring[bi], ring[bj]], key: 'beam', alpha: 0.055 });
+    }
+    beamFaces.push({ v: ring.slice(), key: 'beam', alpha: 0.1 });
+    rd.beam = beamFaces;
+
+    box(byId.radome, 0, -5.9, -3.5, 11, 1.2, 8, 'radome', 0.6);
+    box(byId.imu, 5.5, 2.6, -4.5, 2.6, 2, 0.9, 'chip');
+
+    var fl = byId.flex;
+    box(fl, 0, 4.5, -4.6, 16, 8, 0.5, 'pcb');
+    [1, -1].forEach(function (s) {
+      box(fl, s * 29.5, 20, 0, 12, 1.4, 4, 'pcb');
+      box(fl, s * 41.5, 20, 0, 12, 1.4, 4, 'pcb');
+      box(fl, s * 53.5, 20, 0, 12, 1.4, 4, 'pcb');
+      box(fl, s * 64, 19, -1.5, 10, 1.4, 4, 'pcb');
+      box(fl, s * 69, 12, -5, 3, 9, 3, 'pcb');
+    });
+
+    var sc = byId.soc;
+    box(sc, 70, 5.5, -31, 4.6, 0.9, 30, 'pcb');
+    box(sc, 70, 6.9, -36, 6, 1.6, 7, 'chip');
+    for (var mi = 0; mi < 4; mi++) box(sc, 70, 5.7, -43.5 - mi * 2.4, 1, 0.5, 1.8, 'gold');
+    box(sc, 69.8, 6, -22, 0.7, 0.5, 0.7, 'led');
+
+    var pm = byId.pmic;
+    box(pm, 70, 5.2, -54, 4, 0.6, 8, 'pcb');
+    box(pm, 70, 5.8, -54, 2.4, 1, 2.6, 'chip2');
+
+    box(byId.batr, 70, -0.2, -81, 5.2, 8, 30, 'battery');
+    box(byId.batr, 70, -0.2, -64.5, 4, 1.2, 3, 'gold');
+    box(byId.batl, -70, 1, -72, 5.2, 8, 32, 'battery');
+    box(byId.batl, -70, 1, -54.5, 4, 1.2, 3, 'gold');
+
+    box(byId.touch, 73.1, 6.5, -30, 0.7, 5, 22, 'touch', 0.95);
+    box(byId.haptic, -70, 6.5, -36, 4.6, 5, 5.5, 'haptic');
+    box(byId.haptic, -62, -11, -125, 6, 4, 11, 'bc', 0.9);
+    box(byId.usb, 57, -10, -142.5, 4.5, 3, 2.6, 'metal');
+
+    lensPlate(byId.lens, -46, 0);
+    lensPlate(byId.lens, 46, 0);
+  }
+  buildGeometry();
+
+  /* ---------------- camera & render ---------------- */
+  var W = 600, H = 400, dpr = Math.min(2, window.devicePixelRatio || 1);
+  var cam = { yaw: -0.5, pitch: 0.2, dist: 370 };
+  var tgt = { yaw: cam.yaw, pitch: cam.pitch, dist: cam.dist };
+  var FL = 1150, CENTER = [0, 0, -40];
+  var curT = 0, tgtT = 0;
+  var selId = 'radar';
+  var xrayOn = true, labelsOn = true, spinOn = !RM;
+  var LDIR = [-0.42, 0.72, 0.55];
+  var LL = Math.sqrt(LDIR[0] * LDIR[0] + LDIR[1] * LDIR[1] + LDIR[2] * LDIR[2]);
+  LDIR = [LDIR[0] / LL, LDIR[1] / LL, LDIR[2] / LL];
+
+  var fillCache = {};
+  function fillFor(key, shade) {
+    var lvl = Math.round(shade * 24);
+    var ck = key + '|' + lvl;
+    var s = fillCache[ck];
+    if (!s) { s = rgbS(pal[key] || [150, 150, 150], 0.55 + 0.5 * shade, 1); fillCache[ck] = s; }
+    return s;
+  }
+  function strokeFor(key, shade) {
+    var lvl = Math.round(shade * 24);
+    var ck = key + 's|' + lvl;
+    var s = fillCache[ck];
+    if (!s) { s = rgbS(pal[key] || [150, 150, 150], 0.4 + 0.35 * shade, 1); fillCache[ck] = s; }
+    return s;
+  }
+  var accentStr = null, inkStr = null;
+  function refreshOverlayColors() {
+    accentStr = rgbS(pal.accent, 1, 0.95);
+    inkStr = rgbS(pal.ink, 1, 0.55);
+  }
+  refreshOverlayColors();
+
+  var sy = 0, cyy = 1, sp = 0, cp = 1;
+  function proj(v, ex, out) {
+    var x = v[0] + ex[0] - CENTER[0], y = v[1] + ex[1] - CENTER[1], z = v[2] + ex[2] - CENTER[2];
+    var x1 = x * cyy - z * sy, z1 = x * sy + z * cyy;
+    var y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+    var zc = z2 + cam.dist;
+    if (zc < 30) { out[3] = -1; return out; }
+    var s = FL / zc;
+    out[0] = W / 2 + x1 * s; out[1] = H / 2 - y2 * s; out[2] = zc; out[3] = s;
+    return out;
+  }
+
+  function resize() {
+    var r = canvas.getBoundingClientRect();
+    if (r.width < 10) return;
+    W = Math.round(r.width); H = Math.round(r.height);
+    dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(resize).observe(canvas);
+  window.addEventListener('resize', resize);
+  resize();
+
+  var tmpA = [0, 0, 0, 0], tmpB = [0, 0, 0, 0], tmpC = [0, 0, 0, 0];
+
+  function drawFace(f, sel) {
+    var pts = f.pts, n = pts.length;
+    ctx.beginPath();
+    ctx.moveTo(pts[0][0], pts[0][1]);
+    for (var i = 1; i < n; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+    ctx.closePath();
+    ctx.globalAlpha = Math.min(1, f.alpha);
+    ctx.fillStyle = f.fill;
+    ctx.fill();
+    ctx.globalAlpha = Math.min(1, f.alpha + 0.15);
+    ctx.strokeStyle = f.line;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    if (sel) {
+      ctx.globalAlpha = 0.95;
+      ctx.strokeStyle = accentStr;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  var running = true, visible = true;
+  if (typeof IntersectionObserver !== 'undefined') {
+    new IntersectionObserver(function (en) { visible = en[0].isIntersecting; }, { rootMargin: '100px' }).observe(canvas);
+  }
+
+  function tick() {
+    if (!running) return;
+    requestAnimationFrame(tick);
+    if (!visible || W < 10) return;
+    // ease camera
+    if (RM) { cam.yaw = tgt.yaw; cam.pitch = tgt.pitch; cam.dist = tgt.dist; }
+    else {
+      cam.yaw += (tgt.yaw - cam.yaw) * 0.14;
+      cam.pitch += (tgt.pitch - cam.pitch) * 0.14;
+      cam.dist += (tgt.dist - cam.dist) * 0.14;
+    }
+    if (spinOn && !dragging) { cam.yaw += 0.0022; tgt.yaw = cam.yaw; }
+    curT += (tgtT - curT) * (RM ? 1 : 0.16);
+    sy = Math.sin(cam.yaw); cyy = Math.cos(cam.yaw);
+    sp = Math.sin(cam.pitch); cp = Math.cos(cam.pitch);
+    ctx.clearRect(0, 0, W, H);
+
+    var list = [];
+    var showBeam = (selId === 'radome') || (selId === 'radar' && xrayOn);
+    for (var pi = 0; pi < PARTS.length; pi++) {
+      var p = PARTS[pi];
+      if (!xrayOn && p.hidden) continue;
+      var ex = [p.ex[0] * curT, p.ex[1] * curT, p.ex[2] * curT];
+      var isSel = p.id === selId;
+      var ghost = xrayOn && (p.id === 'frame' || p.id === 'lens');
+      var faces = p.faces;
+      for (var fi = 0; fi < faces.length; fi++) {
+        var f = faces[fi];
+        var pts = [], zsum = 0, ok = true;
+        for (var vi = 0; vi < f.v.length; vi++) {
+          var q = proj(f.v[vi], ex, [0, 0, 0, 0]);
+          if (q[3] < 0) { ok = false; break; }
+          pts.push(q); zsum += q[2];
+        }
+        if (!ok) continue;
+        // view-space normal
+        var ax = pts[1][0] - pts[0][0], ay = pts[1][1] - pts[0][1], az = pts[1][2] - pts[0][2];
+        var bx = pts[2][0] - pts[0][0], by = pts[2][1] - pts[0][1], bz = pts[2][2] - pts[0][2];
+        var nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx;
+        var nl = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+        var lam = Math.abs((nx * LDIR[0] + ny * LDIR[1] + nz * LDIR[2]) / nl);
+        var shade = 0.5 + 0.5 * lam;
+        var alpha = f.alpha * (ghost ? (p.id === 'frame' ? 0.13 : 0.4) : 1);
+        list.push({ pts: pts, z: zsum / f.v.length, key: f.key, shade: shade, alpha: alpha, sel: isSel && !ghost });
+      }
+      if (showBeam && p.beam) {
+        for (var bi2 = 0; bi2 < p.beam.length; bi2++) {
+          var bf = p.beam[bi2];
+          var bpts = [], bok = true, bz = 0;
+          for (var bvi = 0; bvi < bf.v.length; bvi++) {
+            var bq = proj(bf.v[bvi], ex, [0, 0, 0, 0]);
+            if (bq[3] < 0) { bok = false; break; }
+            bpts.push(bq); bz += bq[2];
+          }
+          if (!bok) continue;
+          list.push({ pts: bpts, z: bz / bf.v.length, key: bf.key, shade: 0.85, alpha: bf.alpha, sel: false });
+        }
+      }
+    }
+    list.sort(function (a, b) { return b.z - a.z; });
+    for (var di = 0; di < list.length; di++) {
+      var d = list[di];
+      d.fill = fillFor(d.key, d.shade);
+      d.line = strokeFor(d.key, d.shade);
+      drawFace(d, d.sel);
+    }
+    drawPins();
+  }
+
+  /* ---------------- pins ---------------- */
+  var pinBtns = {};
+  PARTS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'st-pin';
+    b.textContent = String(p.idx);
+    b.setAttribute('data-tooltip', p.name);
+    b.setAttribute('aria-label', p.idx + '. ' + p.name);
+    b.addEventListener('click', function () { selectPart(p.id); });
+    pinLayer.appendChild(b);
+    pinBtns[p.id] = b;
+  });
+  function drawPins() {
+    for (var pi = 0; pi < PARTS.length; pi++) {
+      var p = PARTS[pi];
+      var ex = [p.ex[0] * curT, p.ex[1] * curT, p.ex[2] * curT];
+      var q = proj(p.anchor, ex, tmpA);
+      var b = pinBtns[p.id];
+      if (!labelsOn || q[3] < 0 || q[0] < 14 || q[0] > W - 14 || q[1] < 14 || q[1] > H - 14) {
+        b.style.display = 'none';
+        continue;
+      }
+      b.style.display = 'flex';
+      var dx = q[0] - W / 2, dy = q[1] - H / 2, dl = Math.sqrt(dx * dx + dy * dy) || 1;
+      var px = q[0] + dx / dl * 16, py = q[1] + dy / dl * 16;
+      b.style.left = px + 'px';
+      b.style.top = py + 'px';
+      if (p.id === selId) b.classList.add('is-sel'); else b.classList.remove('is-sel');
+      // leader line + anchor dot
+      ctx.globalAlpha = 0.8;
+      ctx.strokeStyle = inkStr;
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(px, py); ctx.stroke();
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = p.id === selId ? accentStr : inkStr;
+      ctx.beginPath(); ctx.arc(q[0], q[1], p.id === selId ? 3.2 : 2.2, 0, Math.PI * 2); ctx.fill();
+    }
+  }
+
+  /* ---------------- selection UI ---------------- */
+  var chipsEl = document.getElementById('st-chips');
+  var chipEls = {};
+  PARTS.forEach(function (p) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'st-chip';
+    b.innerHTML = '<span class="st-n">' + p.idx + '</span>' + p.n;
+    b.setAttribute('aria-label', p.idx + '. ' + p.name);
+    b.addEventListener('click', function () { selectPart(p.id); });
+    chipsEl.appendChild(b);
+    chipEls[p.id] = b;
+  });
+  var icos = {};
+  rootEl.querySelectorAll('.st-dicon .st-ico').forEach(function (s) { icos[s.getAttribute('data-part')] = s; });
+  function selectPart(id) {
+    if (!byId[id]) return;
+    selId = id;
+    document.getElementById('st-dname').textContent = byId[id].name;
+    document.getElementById('st-dpart').textContent = byId[id].pn;
+    document.getElementById('st-dnum').textContent = 'Part ' + byId[id].idx + ' of 13';
+    document.getElementById('st-dwhat').textContent = byId[id].what;
+    document.getElementById('st-dhow').textContent = byId[id].how;
+    document.getElementById('st-dcost').textContent = byId[id].cost;
+    document.getElementById('st-dweight').textContent = byId[id].weight;
+    document.getElementById('st-dwhere').textContent = byId[id].where;
+    var ul = document.getElementById('st-dspecs');
+    ul.innerHTML = '';
+    byId[id].specs.forEach(function (s) {
+      var li = document.createElement('li');
+      li.textContent = s;
+      ul.appendChild(li);
+    });
+    Object.keys(icos).forEach(function (k) { icos[k].classList.toggle('on', k === id); });
+    Object.keys(chipEls).forEach(function (k) { chipEls[k].classList.toggle('is-sel', k === id); });
+    Object.keys(pinBtns).forEach(function (k) { pinBtns[k].classList.toggle('is-sel', k === id); });
+    saveState();
+  }
+
+  /* ---------------- controls ---------------- */
+  var slider = document.getElementById('st-explode');
+  var exval = document.getElementById('st-exval');
+  slider.addEventListener('input', function () {
+    tgtT = slider.value / 100;
+    exval.textContent = Math.round(tgtT * 100) + '%';
+  });
+  slider.addEventListener('change', saveState);
+  var chkX = document.getElementById('st-xray');
+  var chkL = document.getElementById('st-labels');
+  var chkS = document.getElementById('st-spin');
+  chkX.checked = xrayOn; chkL.checked = labelsOn; chkS.checked = spinOn;
+  chkX.addEventListener('change', function () { xrayOn = chkX.checked; saveState(); });
+  chkL.addEventListener('change', function () { labelsOn = chkL.checked; saveState(); });
+  chkS.addEventListener('change', function () { spinOn = chkS.checked; saveState(); });
+  var VIEWS = { iso: { yaw: -0.5, pitch: 0.2, dist: 370 }, front: { yaw: 0, pitch: 0.02, dist: 350 }, side: { yaw: 1.3, pitch: 0.08, dist: 355 }, top: { yaw: 0, pitch: 1.3, dist: 400 } };
+  rootEl.querySelectorAll('[data-view]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var v = VIEWS[b.getAttribute('data-view')];
+      tgt.yaw = v.yaw; tgt.pitch = v.pitch; tgt.dist = v.dist;
+    });
+  });
+
+  /* ---------------- pointer interaction ---------------- */
+  var dragging = false, moved = false, lastX = 0, lastY = 0, pts = {};
+  canvas.addEventListener('pointerdown', function (e) {
+    canvas.setPointerCapture(e.pointerId);
+    pts[e.pointerId] = [e.clientX, e.clientY];
+    dragging = true; moved = false;
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  canvas.addEventListener('pointermove', function (e) {
+    if (!dragging) return;
+    if (pts[e.pointerId]) pts[e.pointerId] = [e.clientX, e.clientY];
+    var ids = Object.keys(pts);
+    if (ids.length >= 2) {
+      var a = pts[ids[0]], b = pts[ids[1]];
+      var d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinchD > 0) {
+        tgt.dist = Math.max(150, Math.min(700, tgt.dist * pinchD / d));
+        cam.dist = tgt.dist;
+      }
+      pinchD = d;
+      moved = true;
+      return;
+    }
+    var dx = e.clientX - lastX, dy = e.clientY - lastY;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    tgt.yaw = cam.yaw = cam.yaw + dx * 0.008;
+    tgt.pitch = cam.pitch = Math.max(-1.45, Math.min(1.45, cam.pitch + dy * 0.008));
+    lastX = e.clientX; lastY = e.clientY;
+  });
+  var pinchD = 0;
+  function endDrag(e) {
+    if (pts[e.pointerId]) delete pts[e.pointerId];
+    if (Object.keys(pts).length === 0) {
+      dragging = false; pinchD = 0;
+      if (!moved) pickPart(e);
+    }
+  }
+  canvas.addEventListener('pointerup', endDrag);
+  canvas.addEventListener('pointercancel', endDrag);
+  canvas.addEventListener('wheel', function (e) {
+    e.preventDefault();
+    tgt.dist = Math.max(150, Math.min(700, tgt.dist * Math.exp(e.deltaY * 0.0012)));
+  }, { passive: false });
+  function pickPart(e) {
+    var r = canvas.getBoundingClientRect();
+    var mx = e.clientX - r.left, my = e.clientY - r.top;
+    var best = null, bd = 30;
+    for (var i = 0; i < PARTS.length; i++) {
+      var p = PARTS[i];
+      var ex = [p.ex[0] * curT, p.ex[1] * curT, p.ex[2] * curT];
+      var q = proj(p.anchor, ex, tmpB);
+      if (q[3] < 0) continue;
+      var d = Math.hypot(q[0] - mx, q[1] - my);
+      if (d < bd) { bd = d; best = p.id; }
+    }
+    if (best) selectPart(best);
+  }
+
+  /* ---------------- state persistence ---------------- */
+  var zc = window.zcode;
+  function saveState() {
+    if (!zc || !zc.setWidgetState) return;
+    try {
+      zc.setWidgetState({
+        modelContent: { part: selId },
+        privateContent: { explode: slider.value, xray: xrayOn, labels: labelsOn, spin: spinOn }
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  (function restore() {
+    try {
+      var st = zc && zc.widgetState;
+      if (!st) return;
+      if (st.modelContent && st.modelContent.part && byId[st.modelContent.part]) selId = st.modelContent.part;
+      var pr = st.privateContent || {};
+      if (pr.explode != null && !isNaN(+pr.explode)) { slider.value = +pr.explode; tgtT = +pr.explode / 100; exval.textContent = Math.round(tgtT * 100) + '%'; }
+      if (pr.xray != null) { xrayOn = !!pr.xray; chkX.checked = xrayOn; }
+      if (pr.labels != null) { labelsOn = !!pr.labels; chkL.checked = labelsOn; }
+      if (pr.spin != null) { spinOn = !!pr.spin && !RM; chkS.checked = spinOn; }
+    } catch (e) {}
+  })();
+
+  selectPart(selId);
+  requestAnimationFrame(tick);
+})();
+</script>
+</div>
