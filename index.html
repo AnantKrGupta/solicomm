@@ -48,26 +48,54 @@
   .lede { color: var(--ink-soft); }
   .tabular { font-variant-numeric: tabular-nums; }
 
-  header {
+  .site-head {
+    position: sticky;
+    top: 10px;
+    z-index: 60;
+    padding: 10px clamp(12px, 3vw, 28px) 0;
+  }
+  .head-glass {
+    max-width: 1120px;
+    margin: 0 auto;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 24px 0;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px 18px;
+    padding: 13px 26px;
+    border-radius: 18px;
+    background: linear-gradient(115deg, rgba(255, 255, 255, 0.80), rgba(255, 255, 255, 0.58));
+    -webkit-backdrop-filter: blur(16px) saturate(1.5);
+    backdrop-filter: blur(16px) saturate(1.5);
+    border: 1px solid rgba(255, 255, 255, 0.72);
+    box-shadow: 0 10px 34px rgba(16, 24, 38, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 rgba(255, 255, 255, 0.25);
   }
   .logo {
     font-family: var(--display);
     font-weight: 600;
-    font-size: 21px;
-    letter-spacing: -0.01em;
+    font-size: clamp(23px, 2.6vw, 29px);
+    letter-spacing: -0.02em;
+    line-height: 1;
   }
   .logo::after { content: '.'; color: var(--accent); }
-  nav { display: flex; gap: 26px; align-items: center; flex-wrap: wrap; }
-  nav a { color: var(--ink-soft); text-decoration: none; font-size: 14px; letter-spacing: 0.01em; transition: color 120ms ease; }
-  nav a:hover { color: var(--ink); }
-  nav a.nav-cta { border: 1px solid var(--ink); padding: 8px 16px; color: var(--ink); font-weight: 500; }
-  nav a.nav-cta:hover { background: var(--ink); color: var(--bg); }
+  nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; }
+  nav a { color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; letter-spacing: 0.01em; transition: color 120ms ease; }
+  nav a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px; }
+  nav a.nav-cta {
+    background: var(--accent);
+    color: #FFF;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 4px 14px rgba(194, 65, 12, 0.28);
+  }
+  nav a.nav-cta:hover { opacity: 0.9; text-decoration: none; }
+  @media (max-width: 700px) {
+    .site-head { top: 6px; padding: 6px 10px 0; }
+    .head-glass { padding: 11px 16px; border-radius: 14px; }
+    nav { gap: 14px; }
+    nav a.nav-cta { padding: 8px 14px; }
+  }
+  [id] { scroll-margin-top: 96px; }
 
   .btn {
     display: inline-block;
@@ -294,8 +322,8 @@
 </head>
 <body>
 
-<div class="wrap">
-  <header data-od-id="topnav">
+<header class="site-head" data-od-id="topnav">
+  <div class="head-glass">
     <span class="logo">SOLICOMM</span>
     <nav>
       <a href="#how">How it works</a>
@@ -304,7 +332,10 @@
       <a href="#pricing">Pricing</a>
       <a href="#pricing" class="nav-cta">Book for ₹1,999</a>
     </nav>
-  </header>
+  </div>
+</header>
+
+<div class="wrap">
 
   <section class="hero" data-od-id="hero">
     <span class="eyebrow">Solicomm S1·Neuro &mdash; silent-speech glasses &middot; made in India &middot; 0 network calls</span>
