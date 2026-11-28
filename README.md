@@ -10,9 +10,9 @@ Silent-speech smart glasses with sensors over **Broca's area** and a decoder tha
 
 | What | Link |
 |---|---|
-| Product website | <https://anant-kumar-gupta.github.io/solicomm/> |
-| Interactive teardown — S1·Neuro (Broca-gated) | <https://anant-kumar-gupta.github.io/solicomm/teardown-neuro.html> |
-| Interactive teardown — S1 (original) | <https://anant-kumar-gupta.github.io/solicomm/teardown-s1.html> |
+| Product website | <https://anantkrgupta.github.io/solicomm/> |
+| Interactive teardown — S1·Neuro (Broca-gated) | <https://anantkrgupta.github.io/solicomm/teardown-neuro.html> |
+| Interactive teardown — S1 (original) | <https://anantkrgupta.github.io/solicomm/teardown-s1.html> |
 
 ## What it does
 
