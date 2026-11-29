@@ -61,16 +61,16 @@
   </style>
 
   <div>
-    <h3>Solicomm S1·Neuro — Broca-gated &amp; fully offline</h3>
+    <h3>Solicomm S1 — Broca-gated &amp; fully offline</h3>
     <div class="st-sub">Silent-speech glasses redesigned around Broca's area: a neuro-pod above the left ear, and every stage of AI decoding running on the glasses themselves. Drag to rotate · explode · click any part.</div>
-    <div class="st-what" style="margin-top:6px">vs S1: sensors → Broca pod above the left ear (dry EEG + fNIRS) · decoder moved on-glasses (microNPU + 32 GB local models, no phone or cloud) · BLE now output-only (keystrokes) · ≈46 g · 400 mAh · 10–12 hr</div>
+    <div class="st-what" style="margin-top:6px">Sensors sit over Broca’s area (dry, non-contact EEG above the left ear) · everything decodes on the frame (ESP32-S3 + local models, no phone or cloud) · BLE / Wi-Fi is output-only (text out) · &lt; 38 g target · Li-Po 100–300 mAh</div>
   </div>
 
   <div class="viz-grid" aria-label="Key specifications">
-    <div class="card viz-stat"><div class="text-muted">Sensor site</div><div class="viz-stat-value">Broca's area</div><div class="text-small text-muted">left IFG · FT9/FC5 dry EEG + fNIRS</div></div>
+    <div class="card viz-stat"><div class="text-muted">Sensor site</div><div class="viz-stat-value">Broca's area</div><div class="text-small text-muted">left IFG · FT9/FC5 dry EEG</div></div>
     <div class="card viz-stat"><div class="text-muted">Network calls</div><div class="viz-stat-value">0 — ever</div><div class="text-small text-muted">airplane-mode proof · zero cloud</div></div>
-    <div class="card viz-stat"><div class="text-muted">On-glasses decode</div><div class="viz-stat-value">&lt; 150 ms</div><div class="text-small text-muted">Ethos-U55 microNPU · 25 MB INT8</div></div>
-    <div class="card viz-stat"><div class="text-muted">Worn weight</div><div class="viz-stat-value">≈ 46 g</div><div class="text-small text-muted">400 mAh total · 10–12 hr</div></div>
+    <div class="card viz-stat"><div class="text-muted">On-device AI</div><div class="viz-stat-value">ESP32-S3</div><div class="text-small text-muted">decodes on the frame · no cloud</div></div>
+    <div class="card viz-stat"><div class="text-muted">Worn weight</div><div class="viz-stat-value">&lt; 38 g target</div><div class="text-small text-muted">Li-Po 100–300 mAh · rechargeable</div></div>
   </div>
 
   <div class="st-controls">
@@ -118,11 +118,10 @@
         <span class="st-ico" data-part="radar"><i data-lucide="radar"></i></span>
         <span class="st-ico" data-part="radome"><i data-lucide="shield"></i></span>
         <span class="st-ico" data-part="eeg"><i data-lucide="activity"></i></span>
-        <span class="st-ico" data-part="fnirs"><i data-lucide="scan-line"></i></span>
-        <span class="st-ico" data-part="afe"><i data-lucide="circuit-board"></i></span>
+        <span class="st-ico" data-part="fnirs"><i data-lucide="move-3d"></i></span>
         <span class="st-ico" data-part="flex"><i data-lucide="cable"></i></span>
         <span class="st-ico" data-part="soc"><i data-lucide="cpu"></i></span>
-        <span class="st-ico" data-part="mem"><i data-lucide="memory-stick"></i></span>
+        <span class="st-ico" data-part="mem"><i data-lucide="radio-tower"></i></span>
         <span class="st-ico" data-part="radio"><i data-lucide="bluetooth"></i></span>
         <span class="st-ico" data-part="power"><i data-lucide="battery-charging"></i></span>
         <span class="st-ico" data-part="batl"><i data-lucide="battery-medium"></i></span>
@@ -141,7 +140,6 @@
     <p class="st-dhow" id="st-dhow"></p>
     <ul class="st-dspecs" id="st-dspecs"></ul>
     <div class="st-dmeta">
-      <span>unit cost <b id="st-dcost" class="tabular-nums">—</b></span>
       <span>weight <b id="st-dweight" class="tabular-nums">—</b></span>
       <span>location <b id="st-dwhere">—</b></span>
     </div>
@@ -153,30 +151,30 @@
     <h3>How a thought becomes text — fully offline signal chain</h3>
     <div class="st-pipe">
       <div class="st-stagecard">
-        <div class="st-stagehead"><span class="viz-badge">01</span><i data-lucide="brain" aria-hidden="true"></i><b>INTENT</b></div>
-        <p>The left-temple neuro-pod watches Broca's area (left inferior frontal gyrus): dry EEG contacts + near-infrared fNIRS pick up word-formulation onset roughly 300 ms before you mouth anything — and pre-wake the decoder.</p>
-        <div class="st-kv">10–20 sites FT9 · FC5 · 250 Hz EEG · fNIRS ΔHbO</div>
+        <div class="st-stagehead"><span class="viz-badge">01</span><i data-lucide="brain" aria-hidden="true"></i><b>THINK</b></div>
+        <p>Just intend to say the words: dry, non-contact EEG over the left inferior frontal gyrus picks up word-formulation roughly 300 ms before you mouth anything — and pre-wakes the decoder.</p>
+        <div class="st-kv">10–20 sites FT9 · FC5 · 250 Hz EEG</div>
       </div>
       <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
       <div class="st-stagecard">
         <div class="st-stagehead"><span class="viz-badge">02</span><i data-lucide="radar" aria-hidden="true"></i><b>SENSE</b></div>
-        <p>The bridge 60 GHz radar reads silent lip, jaw and tongue micro-motion through the radome. Two co-located IMUs (bridge + pod) strip walking, metro vibration and head turns.</p>
-        <div class="st-kv">100–200 Hz chirps · 3–12 cm cone · 200 Hz × 2 IMU</div>
+        <p>EEG carries the brain signals while the 60 GHz radar tracks silent lip, jaw and tongue motion through the radome; the IMU strips walking, metro vibration and head turns.</p>
+        <div class="st-kv">dry, non-contact · 100–200 Hz chirps · 6-DoF IMU</div>
       </div>
       <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
       <div class="st-stagecard">
-        <div class="st-stagehead"><span class="viz-badge">03</span><i data-lucide="cpu" aria-hidden="true"></i><b>DECODE — on glasses</b></div>
-        <p>The Ethos-U55 microNPU in the right pod runs the 25 MB INT8 Conformer-CTC plus your personal LoRA straight from 32 GB local storage — English, Hindi, Hinglish. No phone compute, no cloud, ever.</p>
-        <div class="st-kv">&lt; 150 ms on-glasses · 32 GB local · zero network</div>
+        <div class="st-stagehead"><span class="viz-badge">03</span><i data-lucide="cpu" aria-hidden="true"></i><b>ON-DEVICE AI</b></div>
+        <p>The ESP32-S3 decodes EEG + radar into words privately on the frame — English, Hindi and regional languages. No phone compute, no cloud, ever.</p>
+        <div class="st-kv">ESP32-S3 · on-device · zero network</div>
       </div>
       <div class="st-arrow"><i data-lucide="chevron-right" aria-hidden="true"></i></div>
       <div class="st-stagecard">
-        <div class="st-stagehead"><span class="viz-badge">04</span><i data-lucide="keyboard" aria-hidden="true"></i><b>OUTPUT</b></div>
+        <div class="st-stagehead"><span class="viz-badge">04</span><i data-lucide="keyboard" aria-hidden="true"></i><b>TEXT OUT</b></div>
         <p>Types into any paired device as a plain Bluetooth keyboard — the only radio traffic is keystrokes. Bone-conduction “Speak For Me” gives private voice-out at the left ear.</p>
         <div class="st-kv">BLE HID output-only · airplane-mode proof · DPDP-safe</div>
       </div>
     </div>
-    <div class="st-sub text-small" style="margin-top:8px">Intent fires ~300 ms before articulation (heads-up, not latency) · speech → text &lt; 200 ms entirely on-glasses: radar ~40 ms · decode &lt; 150 ms · output ~10 ms</div>
+    <div class="st-sub text-small" style="margin-top:8px">The S1 never carries a microphone, a camera or skin electrodes — and none of your signals ever reach a cloud. Output types ~3× faster than typing on a keyboard.</div>
   </div>
 
   <div>
@@ -225,30 +223,24 @@
   <hr>
 
   <div>
-    <h3>Bill of materials — offline redesign (estimates)</h3>
+    <h3>Cost structure — ₹ per unit (S1 glasses)</h3>
     <div class="table-responsive">
       <table class="table table-sm">
         <thead>
-          <tr><th>Subsystem</th><th>Component / spec</th><th>What it does</th><th class="text-end">Proto ₹</th><th class="text-end">Pilot ₹</th><th class="text-end">Scale ₹</th></tr>
+          <tr><th>Cost item</th><th>Coverage</th><th class="text-end">₹ / unit</th></tr>
         </thead>
         <tbody>
-          <tr><td>Articulation radar</td><td>Infineon BGT60TR13C · 60 GHz FMCW 1Tx/3Rx AoP</td><td>Non-contact lip, jaw &amp; tongue phase tracking</td><td class="text-end tabular-nums">2,000</td><td class="text-end tabular-nums">1,200</td><td class="text-end tabular-nums">600</td></tr>
-          <tr><td>Broca neuro-pod</td><td>3× dry EEG comb (FT9/FC5) + ADS1299-class AFE + fNIRS optode pair</td><td>Word-intent detection at the left inferior frontal gyrus</td><td class="text-end tabular-nums">2,900</td><td class="text-end tabular-nums">1,700</td><td class="text-end tabular-nums">1,100</td></tr>
-          <tr><td>Motion sensors</td><td>2 × Bosch BMI270 · 6-axis IMU (bridge + pod)</td><td>Cancels walking, metro vibration &amp; head motion</td><td class="text-end tabular-nums">470</td><td class="text-end tabular-nums">240</td><td class="text-end tabular-nums">136</td></tr>
-          <tr><td>Offline AI SoC</td><td>Cortex-M55 + Ethos-U55 microNPU (Alif Ensemble E7-class)</td><td>On-glasses Conformer-CTC + LoRA decode, no cloud</td><td class="text-end tabular-nums">2,600</td><td class="text-end tabular-nums">1,700</td><td class="text-end tabular-nums">1,200</td></tr>
-          <tr><td>Memory &amp; storage</td><td>512 MB LPDDR + 32 GB UFS (all models &amp; lexicons local)</td><td>EN · HI · Hinglish packs, dictionaries, user LoRA</td><td class="text-end tabular-nums">800</td><td class="text-end tabular-nums">520</td><td class="text-end tabular-nums">420</td></tr>
-          <tr><td>Comms (output only)</td><td>Nordic nRF5340 · BLE 5.3 HID keystrokes</td><td>Types into any device; carries no raw data</td><td class="text-end tabular-nums">715</td><td class="text-end tabular-nums">435</td><td class="text-end tabular-nums">260</td></tr>
-          <tr><td>Power management</td><td>Nordic nPM1300 PMIC + USB-C magnetic pogo</td><td>Duty cycling, fuel gauge, fast charging</td><td class="text-end tabular-nums">295</td><td class="text-end tabular-nums">165</td><td class="text-end tabular-nums">88</td></tr>
-          <tr><td>Batteries</td><td>180 mAh (neuro pod) + 220 mAh (AI pod) = 400 mAh</td><td>NPU duty-cycled by the intent gate · 10–12 hr</td><td class="text-end tabular-nums">1,100</td><td class="text-end tabular-nums">620</td><td class="text-end tabular-nums">380</td></tr>
-          <tr><td>UX &amp; feedback</td><td>Capacitive slider + LRA haptic + bone-conduction pad</td><td>Wake, confirmation pulse, private “Speak For Me” voice</td><td class="text-end tabular-nums">795</td><td class="text-end tabular-nums">450</td><td class="text-end tabular-nums">245</td></tr>
-          <tr><td>Frame &amp; pods</td><td>TR90 front / titanium hinges / pod over-moulds / RF windows</td><td>Everyday Rx-ready eyewear housing both pods</td><td class="text-end tabular-nums">5,200</td><td class="text-end tabular-nums">2,600</td><td class="text-end tabular-nums">1,400</td></tr>
-          <tr><td>PCBs &amp; EMS</td><td>Rigid-flex 6-layer RF PCB + biosensing front end + calibration</td><td>Impedance-matched RF + EEG lead routing, end-of-line test</td><td class="text-end tabular-nums">12,800</td><td class="text-end tabular-nums">3,600</td><td class="text-end tabular-nums">1,550</td></tr>
-          <tr><td>Packaging</td><td>Charging pouch / magnetic dock + retail box</td><td>Daily carry protection &amp; top-up power</td><td class="text-end tabular-nums">1,700</td><td class="text-end tabular-nums">850</td><td class="text-end tabular-nums">410</td></tr>
-          <tr><td><b>Total (est., excl. NRE tooling)</b></td><td colspan="2">Offline NPU + neuro-pod add ~₹5,500 proto over the S1 BOM</td><td class="text-end tabular-nums"><b>30,375</b></td><td class="text-end tabular-nums"><b>14,080</b></td><td class="text-end tabular-nums"><b>7,789</b></td></tr>
+          <tr><td>Hardware components</td><td>RF radar sensors, chip, battery, lightweight frame</td><td class="text-end tabular-nums">9,500</td></tr>
+          <tr><td>AI/ML &amp; software</td><td>Speech-decoding model training, on-device inference, app support</td><td class="text-end tabular-nums">1,800</td></tr>
+          <tr><td>Manufacturing &amp; assembly</td><td>PCB fabrication, frame moulding, assembly, RF calibration</td><td class="text-end tabular-nums">2,250</td></tr>
+          <tr><td>Compliance &amp; support</td><td>BIS/WPC certification, FCC for exports, customer support</td><td class="text-end tabular-nums">1,000</td></tr>
+          <tr><td>Packaging &amp; logistics</td><td>Retail box, charging pouch, logistics</td><td class="text-end tabular-nums">500</td></tr>
+          <tr><td>Others</td><td>Contingency</td><td class="text-end tabular-nums">500</td></tr>
+          <tr><td><b>Total cost per unit</b></td><td colspan="2">S1 glasses</td><td class="text-end tabular-nums"><b>₹ 15,550</b></td></tr>
         </tbody>
       </table>
     </div>
-    <div class="st-sub text-small">Est. landed COGS: ~₹16,000 pilot (1k) → ~₹9,500 at 10k+ scale · suggested retail ₹24,999 · founder drop ₹19,999 — the offline-AI premium over the cloud-dependent S1</div>
+    <div class="st-sub text-small">Total cost per unit ₹15,550 — the build plan behind every subsystem in the teardown above.</div></div>
     <div class="st-badges" style="margin-top:10px">
       <span class="viz-badge">BIS CRS · IS 13252 / 16046</span>
       <span class="viz-badge">WPC ETA · 57–64 GHz + BLE</span>
@@ -327,7 +319,7 @@
 
   /* ---------------- part data ---------------- */
   var PARTS = [
-    { id: 'radar', n: 'Radar', name: 'Articulation radar', pn: 'Infineon BGT60TR13C', icon: 'radar',
+    { id: 'radar', n: 'Radar', name: '60 GHz radar sensor', pn: 'Infineon BGT60TR13C', icon: 'radar',
       what: 'Kept from the S1: the bridge radar that “sees” silent lip, jaw and tongue motion as sub-millimetre phase shifts — no mic, no camera.',
       how: 'Fires duty-cycled FMCW chirps (100–200 Hz active, 10 Hz standby) through the radome. It now only runs full-power bursts after the Broca intent gate fires, so the NPU and radio wake only when you are actually about to speak.',
       specs: ['57–64 GHz · 1 Tx / 3 Rx', 'Gated by the Broca intent signal', 'Cone: lips · cheeks · jaw · tongue base'],
@@ -339,67 +331,61 @@
       specs: ['< 0.5 dB loss at 60 GHz', 'Sealed everyday-wear window', 'Patent: bridge AoP geometry'],
       cost: 'in frame mould ₹5,200 → ₹1,400', weight: '≈0.3 g', where: 'lower bridge',
       ex: [0, -26, 38], anchor: [0, -6.5, -7] },
-    { id: 'eeg', n: 'EEG comb', name: 'Broca dry-EEG comb', pn: '3 × dry contact comb (FT9 / FC5)', icon: 'activity',
-      what: 'The heart of the redesign: three spring-loaded dry contacts pressing through hair to the scalp above your left ear — directly over Broca’s area.',
-      how: 'Reads the left inferior frontal gyrus (10–20 sites FT9/FC5/F7) at 250 Hz. Word retrieval and phonological encoding light up here ~300 ms before you articulate — that pre-speech signature is the intent signal that wakes everything else. A soft silicone pad equalises pressure; no gel, ever.',
-      specs: ['Left IFG · sites FT9 · FC5 · F7', '250 Hz · gel-free dry contacts', 'Intent fires ~300 ms pre-articulation', 'Wellness-grade, non-diagnostic'],
-      cost: '₹900 → ₹380', weight: '≈0.8 g', where: 'left temple, skin side',
+    { id: 'eeg', n: 'EEG', name: 'EEG sensor array', pn: 'Dry, non-contact EEG + front-end', icon: 'activity',
+      what: 'Sits over Broca\u2019s area and reads the brain signals of word formation \u2014 the words you intend to say \u2014 before you articulate. Dry electrodes: no gel, no skin preparation.',
+      how: 'Three dry contacts and the front-end amplifier pick up \u00b5V-scale signals at 10\u201320 sites FT9/FC5 above the left ear. Word-formulation shows up here roughly 300 ms before articulation \u2014 the earliest reliable \u201cabout to speak\u201d signal on the body.',
+      specs: ['Brain signals at Broca\u2019s area', 'Dry \u00b7 non-contact electrodes', 'Sites FT9 / FC5 \u00b7 250 Hz', 'Wellness-grade, non-diagnostic'],
+      weight: '\u22482 g', where: 'left temple, skin side',
       ex: [-46, -22, 26], anchor: [-66.5, -2, -106] },
-    { id: 'fnirs', n: 'fNIRS', name: 'fNIRS optode pair', pn: '2 × 850 nm NIR emitter/detector', icon: 'scan-line',
-      what: 'A near-infrared emitter–detector pair a few centimetres apart on the pod — a second, motion-robust view of Broca activation.',
-      how: 'Blood-oxygenation changes (ΔHbO) in the left IFG confirm that the EEG intent burst is real word-formulation, not jaw clench or eyeblink. The EEG+fNIRS fusion makes the gate virtually false-trigger-free.',
-      specs: ['850 nm NIR through-skull sensing', 'ΔHbO confirmation of intent', 'Fused with EEG + radar in one gate'],
-      cost: '₹800 → ₹420', weight: '≈0.6 g', where: 'left pod, skin side',
+        { id: 'fnirs', n: 'IMU', name: 'Motion IMU (6-DoF)', pn: '6-DoF accelerometer + gyroscope', icon: 'move-3d',
+      what: 'Tracks every motion of the frame \u2014 walking, metro vibration, head turns \u2014 so they can be subtracted from the EEG and radar streams.',
+      how: 'A 6-DoF inertial unit logs motion and activity alongside the sensors; the noise filter uses it to separate real silent speech from a bumpy commute.',
+      specs: ['6-DoF accel + gyro', 'Motion & activity tracking', 'Feeds the dual-stream noise filter'],
+      weight: '\u22480.1 g', where: 'right temple',
       ex: [-56, 36, 8], anchor: [-66, 2, -106] },
-    { id: 'afe', n: 'Neuro AFE', name: 'Neuro AFE + second IMU', pn: 'ADS1299-class EEG front end + BMI270', icon: 'circuit-board',
-      what: 'Amplifies and digitises the μV-scale EEG and fNIRS signals in the pod itself, with a second IMU for artifact removal.',
-      how: 'A biosensing analog front end with ~1 μV noise floor sits millimetres from the contacts — no long unshielded leads. The pod IMU feeds a two-point motion model (bridge + pod) so chewing, walking and head turns are subtracted from both EEG and radar.',
-      specs: ['ADS1299-class · < 1 μV noise', '512 Hz oversampled biosensing', '2nd IMU for two-point artifact removal'],
-      cost: '₹1,635 → ₹770', weight: '≈1.1 g', where: 'left temple, front section',
-      ex: [-34, 40, 40], anchor: [-70, 3, -88] },
-    { id: 'flex', n: 'Flex PCB', name: 'Rigid-flex RF PCB network', pn: '6-layer rigid-flex', icon: 'cable',
+            { id: 'flex', n: 'Flex PCB', name: 'Rigid-flex RF PCB network', pn: '6-layer rigid-flex', icon: 'cable',
       what: 'The wiring backbone: 60 GHz, biosensing and power routed between the bridge and both pods.',
       how: 'Impedance-matched tails run through the rim channel; EEG leads are shielded and driven guard-active so they pick up no hum. End-of-line RF + EEG calibration at the Indian EMS partner.',
       specs: ['6-layer rigid-flex', 'Guard-driven shielded EEG leads', 'End-of-line RF + EEG calibration'],
       cost: '₹12,800 → ₹1,550 (with EMS)', weight: '≈1.8 g (all boards)', where: 'bridge → both pods',
       ex: [0, 42, 20], anchor: [0, 6, -5] },
-    { id: 'soc', n: 'AI SoC', name: 'Offline AI SoC', pn: 'Cortex-M55 + Ethos-U55 microNPU', icon: 'cpu',
-      what: 'The reason nothing leaves the glasses: an on-device neural processor that runs the full speech decoder locally.',
-      how: 'The Ethos-U55 microNPU executes the 25 MB INT8 Conformer-CTC plus your 2 MB personal LoRA adapter — entirely in the right pod. The intent gate keeps it in sleep unless Broca says a word is coming, which is how a 400 mAh budget still covers a decode that used to need your phone.',
-      specs: ['Ethos-U55 microNPU · INT8', '25 MB decoder + 2 MB LoRA, local', 'Sleeps until Broca intent fires', 'Cortex-M55 orchestrates radar + EEG'],
-      cost: '₹2,600 → ₹1,200', weight: '≈1.4 g', where: 'right temple (AI pod), front',
+    { id: 'soc', n: 'MCU', name: 'Microcontroller \u2014 on-device AI', pn: 'ESP32-S3', icon: 'cpu',
+      what: 'One ESP32-S3 microcontroller runs the whole silent-speech pipeline on the frame \u2014 sensor fusion, decoding and keyboard output \u2014 privately, with no cloud.',
+      how: 'The ESP32-S3 decodes the words you intend to say on-device and drives the wireless keyboard output. Duty-cycled bursts keep the power draw inside the small Li-Po budget.',
+      specs: ['ESP32-S3 dual-core MCU', 'On-device decoding \u2014 no cloud', 'Drives BLE / Wi-Fi output'],
+      weight: '\u22481 g', where: 'right temple, front',
       ex: [36, 46, 30], anchor: [70, 6, -70] },
-    { id: 'mem', n: 'Memory', name: 'Local memory & storage', pn: '512 MB LPDDR + 32 GB UFS', icon: 'memory-stick',
-      what: 'All models, language packs, dictionaries and your personalization live here — the glasses are a complete, self-contained AI device.',
-      how: '32 GB holds every decoder (English, Hindi, Hinglish, regional), domain lexicons and OTA-updated models. Updates sideload over the charging cable or the output-only BLE link — the device never needs a server to think.',
-      specs: ['512 MB LPDDR working memory', '32 GB UFS model library', 'All languages + LoRA stored locally', 'Updates via USB-C, not the cloud'],
-      cost: '₹800 → ₹420', weight: '≈1.2 g', where: 'right temple, mid',
+        { id: 'mem', n: 'RF FE', name: 'RF front-end \u2014 60 GHz', pn: 'Transceiver + antenna', icon: 'radio-tower',
+      what: 'The transceiver and antenna that drive the bridge radar: they generate the 60 GHz chirps and capture the reflections from your lips, jaw and tongue.',
+      how: 'Sits behind the bridge radome with the radar sensor; the captured phase becomes the silent-articulation signal that the microcontroller decodes alongside the EEG stream.',
+      specs: ['60 GHz transceiver + antenna', 'FMCW chirp generation', 'Lip & tongue phase capture'],
+      weight: '\u22480.8 g', where: 'right temple',
       ex: [58, 34, -16], anchor: [70, 3.5, -83] },
-    { id: 'radio', n: 'Radio+BC', name: 'Output radio + bone-conduction voice', pn: 'Nordic nRF5340 + BC transducer', icon: 'bluetooth',
-      what: 'The only radio in the system — and it now carries keystrokes outward, never sensor data inward.',
-      how: 'BLE 5.3 presents itself as a plain HID keyboard to any device. Nothing about your face, EEG or decode results is transmitted; if the receiver disappears mid-sentence, decoding just keeps buffering locally. The bone-conduction pad behind the left ear drives “Speak For Me” for speech-impaired users.',
-      specs: ['BLE 5.3 HID · output-only link', 'Raw RF + EEG never transmitted', 'Bone-conduction “Speak For Me”', 'Works with the receiver offline'],
-      cost: '₹930 → ₹330', weight: '≈1.1 g', where: 'right temple rear + left ear tip',
+        { id: 'radio', n: 'Radio+BC', name: 'Wireless transmitter + bone conduction', pn: 'BLE / Wi-Fi + BC transducer', icon: 'bluetooth',
+      what: 'Sends the finished text to your phone or laptop over BLE (Wi-Fi capable) \u2014 and speaks it privately through bone conduction for users who cannot.',
+      how: 'The glasses appear as a plain wireless keyboard to any device: finished text goes out, sensor data never does. The bone-conduction transducer at the left ear gives optional audio feedback.',
+      specs: ['BLE / Wi-Fi output', 'Text-only \u2014 sensor data never leaves', 'Bone-conduction audio feedback'],
+      weight: '\u22481.1 g', where: 'right temple rear + left ear tip',
       ex: [44, -30, -40], anchor: [70, 2, -96] },
-    { id: 'power', n: 'Power', name: 'Power management + charging', pn: 'Nordic nPM1300 + magnetic pogo', icon: 'battery-charging',
-      what: 'Duty-cycles the NPU, radios and biosensing rails, and manages charging for the 400 mAh pair.',
-      how: 'The intent gate does the heavy lifting: EEG sampling runs at low power 24/7, while the radar, NPU and radio only burst after Broca fires — turning a decode workload that normally needs a phone into a 10–12 hr wearable.',
-      specs: ['Buck/boost · per-rail duty cycling', 'LiPo fuel gauge × 2 cells', 'USB-C magnetic pogo input'],
-      cost: '₹295 → ₹88', weight: '≈0.3 g', where: 'right temple, front',
+        { id: 'power', n: 'Power', name: 'Rechargeable battery + power', pn: 'Li-Po 100\u2013300 mAh', icon: 'battery-charging',
+      what: 'A rechargeable Li-Po in the 100\u2013300 mAh class powers the frame through duty-cycled sensor and decode bursts.',
+      how: 'Sensing and decoding only run when the intent gate fires, so the small cell covers a full day of normal wear. The magnetic pogo port and pouch dock recharge it over USB-C.',
+      specs: ['Li-Po 100\u2013300 mAh', 'Duty-cycled bursts', 'USB-C magnetic pogo'],
+      weight: '\u22480.3 g', where: 'right temple, front',
       ex: [18, -44, -10], anchor: [70, 7, -60] },
-    { id: 'batl', n: 'Cell · L', name: 'Neuro-pod cell', pn: '180 mAh curved LiPo', icon: 'battery-medium',
-      what: 'The left pod’s cell — dedicated to biosensing, which sips power around the clock.',
-      how: 'The always-on EEG/fNIRS front end draws from this cell so intent detection never stops, even when the AI pod is fully asleep. Balanced against the right pod’s larger cell.',
-      specs: ['180 mAh curved LiPo', 'Powers 24/7 biosensing', 'Balanced against AI pod'],
-      cost: '₹1,100 → ₹380 (pair)', weight: '≈5 g', where: 'left temple, rear',
+        { id: 'batl', n: 'Cell \u00b7 L', name: 'Li-Po cell (left)', pn: 'Li-Po 100\u2013300 mAh class', icon: 'battery-medium',
+      what: 'One of the two curved cells \u2014 balanced weight on both sides of the head, recharged over the magnetic pogo port.',
+      how: 'The cells feed duty-cycled bursts: sensing only runs when the intent gate fires, so a small Li-Po covers everyday wear.',
+      specs: ['Li-Po 100\u2013300 mAh class', 'Curved to match the temple', 'Balanced left / right'],
+      weight: '\u22484 g each', where: 'left temple, rear',
       ex: [-34, -34, -44], anchor: [-70, -1.5, -108] },
-    { id: 'batr', n: 'Cell · R', name: 'AI-pod cell', pn: '220 mAh curved LiPo', icon: 'battery-medium',
-      what: 'The bigger right-pod cell — feeds the NPU, radar and radio burst-by-burst.',
-      how: '400 mAh total. Because the microNPU only runs during real silent speech (a few % of wear time), 10–12 hr of mixed use fits without cloud offloading.',
-      specs: ['220 mAh curved LiPo', 'Burst-feeds NPU + radar', '400 mAh system total'],
-      cost: '₹1,100 → ₹380 (pair)', weight: '≈6 g', where: 'right temple, rear',
+        { id: 'batr', n: 'Cell \u00b7 R', name: 'Li-Po cell (right)', pn: 'Li-Po 100\u2013300 mAh class', icon: 'battery-medium',
+      what: 'The right temple\u2019s cell \u2014 mirrors the left so the glasses feel weight-neutral on the face.',
+      how: 'Both cells recharge in parallel over the magnetic pogo port and the pouch dock, feeding duty-cycled bursts to the sensors and decoder.',
+      specs: ['Li-Po 100\u2013300 mAh class', 'Curved to match the temple', 'Balanced left / right'],
+      weight: '\u22484 g each', where: 'right temple, rear',
       ex: [30, -16, -36], anchor: [70, 0.2, -112] },
-    { id: 'touch', n: 'Touch', name: 'Touch slider + LRA haptic', pn: 'self-capacitance strip + LRA coin', icon: 'hand',
+        { id: 'touch', n: 'Touch', name: 'Touch slider + LRA haptic', pn: 'self-capacitance strip + LRA coin', icon: 'hand',
       what: 'Tap-to-talk backup (if you mute the intent gate) plus silent confirmation pulses.',
       how: 'A tap wakes the pipeline manually; slides adjust lexicon or volume. The LRA in the AI pod pulses on wake, decode and errors — and the BC pad handles the voice side.',
       specs: ['Tap = wake · slide = control', 'LRA confirmation pulses', 'Manual override of the intent gate'],
@@ -544,15 +530,11 @@
     box(eg, -67.5, 1.7, -98, 1.3, 2.2, 2.2, 'gold');
     box(eg, -67.5, -0.9, -106, 1.3, 2.2, 2.2, 'gold');
     box(eg, -67.5, -2.9, -114, 1.3, 2.2, 2.2, 'gold');
+    box(eg, -69.9, 2.5, -88, 2.8, 6, 14, 'pcb');
+    box(eg, -69.9, 6.1, -88, 2, 1.2, 3.5, 'chip');
 
     var fn = byId.fnirs;
-    box(fn, -66, 2, -97, 1.5, 1.8, 3, 'haptic');
-    box(fn, -66, 2, -115, 1.5, 1.8, 3, 'haptic');
-
-    var af = byId.afe;
-    box(af, -69.9, 2.5, -88, 2.8, 6, 14, 'pcb');
-    box(af, -69.9, 6.1, -88, 2, 1.2, 3.5, 'chip');
-    box(af, -69.9, 6.4, -79, 2.2, 1.6, 1, 'chip');
+    box(fn, -69.9, 6.4, -79, 2.2, 1.6, 1, 'chip');
 
     var fl = byId.flex;
     box(fl, 0, 4.5, -4.6, 16, 8, 0.5, 'pcb');
@@ -923,10 +905,9 @@
     selId = id;
     document.getElementById('st-dname').textContent = byId[id].name;
     document.getElementById('st-dpart').textContent = byId[id].pn;
-    document.getElementById('st-dnum').textContent = 'Part ' + byId[id].idx + ' of 15';
+    document.getElementById('st-dnum').textContent = 'Part ' + byId[id].idx + ' / ' + PARTS.length;
     document.getElementById('st-dwhat').textContent = byId[id].what;
     document.getElementById('st-dhow').textContent = byId[id].how;
-    document.getElementById('st-dcost').textContent = byId[id].cost;
     document.getElementById('st-dweight').textContent = byId[id].weight;
     document.getElementById('st-dwhere').textContent = byId[id].where;
     var ul = document.getElementById('st-dspecs');
@@ -945,14 +926,14 @@
 
   /* ---------------- signal-chain step-through ---------------- */
   var STAGES = [
-    { n: '01', parts: ['eeg', 'fnirs', 'afe'],
-      cap: '01 · INTENT — dry EEG + fNIRS catch word-formulation at Broca’s area ≈300 ms before you mouth anything; the pod pre-wakes the decoder' },
-    { n: '02', parts: ['radar', 'radome'],
-      cap: '02 · SENSE — the bridge 60 GHz radar reads silent lip, jaw & tongue micro-motion; dual IMUs strip walking and head motion' },
-    { n: '03', parts: ['soc', 'mem'],
-      cap: '03 · DECODE — on glasses: the Ethos-U55 microNPU runs the 25 MB INT8 Conformer-CTC + your LoRA from 32 GB local storage in < 150 ms — no phone, no cloud' },
+    { n: '01', parts: ['eeg'],
+      cap: '01 · THINK — just intend to say the words: dry EEG over Broca’s area picks up the word-formulation signal ≈300 ms before you articulate' },
+    { n: '02', parts: ['radar', 'radome', 'fnirs'],
+      cap: '02 · SENSE — EEG carries the brain signals while the 60 GHz radar tracks silent lip, jaw & tongue motion; the IMU strips walking and head movement' },
+    { n: '03', parts: ['soc'],
+      cap: '03 · ON-DEVICE AI — the ESP32-S3 decodes EEG + radar into words, privately on the frame — no phone, no cloud' },
     { n: '04', parts: ['radio', 'touch'],
-      cap: '04 · OUTPUT — BLE HID types into any paired device; bone-conduction says “Speak For Me”. Nothing ever leaves the glasses.' }
+      cap: '04 · TEXT OUT — the message is ready to send over BLE / Wi-Fi; bone conduction can say it aloud. Nothing ever leaves the frame but text.' }
   ];
   var stageIdx = -1, playTimer = null, playBtn = document.getElementById('st-play'), capEl = document.getElementById('st-cap');
   var stageBtnEls = [];
